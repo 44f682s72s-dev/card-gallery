@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1016">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Card Gallery">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDqnyVtRD4aJSDIeXL+jYqMqS4IffOAMqvYnBNzgmeQ='; style-src 'unsafe-inline'; img-src blob: data:; connect-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<title>Card Gallery</title>
+
+
+
+
+
+<style>*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#11151b;color:#f2f0eb;-webkit-text-size-adjust:100%;font-size:16px}body{margin:0;background:linear-gradient(150deg,#1c232d,#11151b 50%);min-height:100vh}button,input,select{font:inherit}button,.file-button{border:1px solid #454e5b;border-radius:9px;background:#29323e;color:#f4f1eb;padding:12px 15px;min-height:44px;cursor:pointer;text-align:center;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,.file-button:focus-within{outline:2px solid #e2c17a;outline-offset:2px}input:not([type=checkbox]),select{display:block;width:100%;min-width:0;border:1px solid #485362;border-radius:8px;padding:11px;color:#f5f1ea;background:#171d25;min-height:44px}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#d9b76e}label{display:block;font-size:.84rem;font-weight:600;color:#d4d9e0;margin:0 0 6px}.check{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:400;line-height:1.5}.primary{background:#dfc084;color:#191a1d;border-color:#dfc084;font-weight:700}.secondary{background:transparent}.danger{border-color:#a25350;color:#ffc2bb;background:#39282c}.link{border:0;background:transparent;color:#e5c58a;padding:6px;min-height:36px}.full{width:100%}.small-button{padding:8px 12px;min-height:38px;font-size:.85rem}.muted{color:#b8c1ce}.small,.hint{font-size:.78rem;line-height:1.6}.hint{color:#aeb8c5;margin:8px 0}.eyebrow{font-size:.7rem;letter-spacing:.18em;color:#d9bb83;font-weight:700;margin:12px 0 8px}h1{font-size:clamp(1.7rem,5vw,2.65rem);line-height:1.25;letter-spacing:-.03em;margin:0 0 12px}h2{font-size:1.03rem;margin:0;line-height:1.5}p{line-height:1.6;margin:8px 0 16px}.header{padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:10px}.emblem{font-size:33px;color:#e2c17a;line-height:1}.brand-name{font-weight:750;letter-spacing:.02em}.brand-name span{font-weight:400}.brand .small{font-size:.58rem;letter-spacing:.13em}.status{font-size:.66rem;color:#b4c6b2;text-align:right;max-width:120px;line-height:1.4}main{max-width:930px;padding:10px 18px 100px;margin:auto;padding-bottom:calc(100px + env(safe-area-inset-bottom))}.stats{display:flex;border:1px solid #394450;background:#202832;border-radius:14px;margin:22px 0 16px;padding:16px 0}.stats>div{flex:1;text-align:center;border-right:1px solid #404a57}.stats>div:last-child{border:0}.stats span{display:block;font-size:.76rem;color:#b9c2ce;margin-bottom:5px}.stats strong{font-size:1.8rem;font-variant-numeric:tabular-nums;color:#eed4a0}.stats small{margin-left:4px;font-size:.7rem;color:#aeb8c5}.panel{background:#202832;border:1px solid #394450;border-radius:14px;padding:17px;margin:14px 0;display:flex;flex-direction:column;gap:10px}.panel p{margin:0}.panel label{margin-bottom:-5px}.panel .check{margin-bottom:0}.hero{border-color:#776343;background:linear-gradient(130deg,#332d25,#242b35 75%)}.compact{padding:13px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 10px}.panel .section-heading{margin:0}.fields,.button-row{display:flex;gap:8px;align-items:center}.fields>div{flex:1;min-width:0}.button-row>input{flex:1}.button-row>button{flex:1}.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.album-tile{display:flex;flex-direction:column;align-items:flex-start;min-height:85px;padding:13px;text-align:left;background:#202832}.album-tile strong{overflow-wrap:anywhere}.album-tile small{color:#b8c1ce;margin-top:7px}.album-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #394450;padding:14px 0}.album-row>div{flex:1;min-width:130px;overflow-wrap:anywhere}.album-row button{font-size:.8rem;padding:8px 10px}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card-tile{position:relative;min-width:0;background:#202832;border:1px solid #394450;border-radius:9px;overflow:hidden}.card-tile.selected{border:2px solid #dfc084}.card-open{display:block;border:0;background:transparent;padding:7px;width:100%;text-align:left;border-radius:0;min-height:0}.thumb{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:contain;background:#141920;border-radius:4px}.card-name{display:block;font-size:.68rem;color:#d7dce3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.favorite{position:absolute;right:7px;top:7px;min-height:32px;width:32px;padding:0;background:rgba(16,20,25,.88);color:#eed4a0;font-size:1.15rem;border:0}.select-check{position:absolute;top:6px;left:6px;background:#1b222b;padding:4px;border-radius:5px}.select-check input{margin:0}.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0;font-size:.85rem}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#1a212a;border-top:1px solid #3c4652;padding:6px 6px 8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:165px;background:transparent;border:0;font-size:.66rem;color:#bdc6d3;padding:5px 2px;min-height:50px}.nav button span{display:block;font-size:1.4rem;line-height:1.2;margin-bottom:4px}.nav button.active{color:#f3d5a0}.file-button{display:block;margin:0!important}.file-actions{display:flex;flex-direction:column;gap:10px}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;padding:0!important;border:0!important}.report{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.6;color:#d8dce3}progress{width:100%;height:12px;accent-color:#d9b76e}.empty{grid-column:1/-1;color:#aeb8c5;border:1px dashed #485362;border-radius:10px;padding:20px;text-align:center;font-size:.85rem}.viewer{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:30;background:#000;color:white;touch-action:pan-y}.viewer.gray{background:#5d6065}.viewer.white{background:#fff}.stage{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;padding:8px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom));padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}.slide-slot{width:100%;height:100%;padding:4px;display:flex;align-items:center;justify-content:center;min-height:0}.slide-slot img{width:100%;height:100%;object-fit:contain;display:block}.layout-2 .slide-slot{width:100%;height:50%}.layout-3 .slide-slot{width:50%;height:50%}.layout-6 .slide-slot{width:50%;height:33.33%}.stage.fade .slide-slot img{animation:appear .35s ease-out}@keyframes appear{from{opacity:.2}to{opacity:1}}.controls{position:absolute;left:0;right:0;background:rgba(18,22,28,.94);transition:opacity .15s;color:#f2f0eb;padding:12px 16px}.controls.invisible{opacity:0;pointer-events:none;visibility:hidden}.viewer-top{top:0;display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:calc(12px + env(safe-area-inset-top))}.viewer-top span{font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viewer-bottom{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom));text-align:center}.viewer-buttons{display:flex;justify-content:center;gap:9px;margin:7px auto}.viewer-buttons button{min-width:44px}.viewer #viewerInfo,.viewer #viewerNote{font-size:.76rem;line-height:1.5;overflow-wrap:anywhere}.viewer #viewerNote{color:#d6c39d}.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:40;overflow:auto;padding:20px;padding-top:calc(20px + env(safe-area-inset-top))}.modal-content{background:#202832;border:1px solid #485362;border-radius:14px;padding:16px;max-width:520px;margin:auto}.modal-content .section-heading{margin:0 0 10px}.modal-content h2{overflow-wrap:anywhere}.modal-content>img{width:100%;height:45vh;object-fit:contain}.modal-content #detailAlbums{margin:12px 0}#toast{position:fixed;bottom:78px;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90%;width:max-content;z-index:50;background:#e9d2a4;color:#171b20;padding:12px 18px;border-radius:10px;font-size:.85rem;box-shadow:0 4px 18px #0007}a.download{display:block;text-decoration:none;padding:12px;background:#dfc084;color:#191a1d;border-radius:9px;text-align:center;font-weight:700;margin:8px 0}[hidden]{display:none!important}@media(min-width:650px){.card-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.file-actions{flex-direction:row}.file-actions>*{flex:1}}@media(orientation:landscape){.layout-2 .slide-slot{width:50%;height:100%}.layout-3 .slide-slot{width:33.33%;height:100%}.layout-6 .slide-slot{width:33.33%;height:50%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Gallery 1.1 */
+:root{--gold:#f4cf89;--ink:#0e1016;--line:#30333d;color-scheme:dark}
+html,body{background:var(--ink);color:#f5f3f0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+button,.file-button{background:#21242e;border-color:#393d49;font-size:.94rem}
+button:active,.file-button:active{filter:brightness(1.22)}
+.header,main{max-width:1190px;margin:auto;padding-left:4%;padding-right:4%}
+.header{height:calc(74px + env(safe-area-inset-top));padding-bottom:0;padding-top:env(safe-area-inset-top)}
+.header button,.link,.arrows button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;white-space:nowrap}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.08rem,4.9vw,1.55rem);padding:0;color:#faf7ef}
+.brand svg{color:var(--gold);width:30px;height:36px;stroke-width:1.3}
+.brand em{font-style:normal}
+#addCard{border:1px solid #645339;color:var(--gold);border-radius:28px;padding:0 16px;min-height:40px;font-size:.88rem}
+#addCard svg,.link svg{width:18px}
+.nav{background:#12141bf5;backdrop-filter:blur(14px);border-color:var(--line)}
+.nav button{flex-direction:column;gap:4px;padding:4px 0;color:#afb3bf;font-size:.75rem}
+.nav button.active,.link{color:var(--gold)}
+.nav .import svg{color:var(--ink);background:var(--gold);border-radius:50%;padding:3px;width:27px;height:27px;margin-top:-5px;stroke-width:2}
+main{padding-top:4px}
+.view:not(#home){max-width:680px;margin:18px auto}
+#collection{max-width:1000px}
+.panel,.modal-content,.album-tile{background:#191c24;border-color:var(--line)}
+input:not([type=checkbox]),select{background:#101219;border-color:#3b3f48}
+select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#c9ced8 50%),linear-gradient(135deg,#c9ced8 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.primary{background:var(--gold);color:#211b12;border-color:transparent;font-weight:700}
+.danger{color:#ffa7a5}
+#feature{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;min-height:360px;aspect-ratio:2.85;background:#1d2028;display:flex;align-items:flex-end}
+#cover,#feature:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:57% 49%}
+#feature:after{content:'';background:linear-gradient(90deg,#070911db,transparent 72%),linear-gradient(0deg,#050811ac,transparent 60%);z-index:-1;box-shadow:inset 0 0 0 1px #ffffff14;border-radius:inherit}
+#feature.personal #cover{object-fit:contain;background:radial-gradient(ellipse at center,#3a3739,#15151c)}
+#feature.personal:after{background:linear-gradient(0deg,#090b12b0,transparent 54%)}
+.caption{padding:0 4% 4%;max-width:88%;text-shadow:0 2px 15px #101018}
+.kicker{font-size:.86rem;letter-spacing:.13em;color:#ffe2ae;display:flex;align-items:center;gap:10px}
+.kicker:before{content:'';width:30px;height:1px;background:var(--gold)}
+#artName{font:600 clamp(2rem,4vw,3.2rem)/1.35 'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;letter-spacing:.06em;margin:12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playSummary{font-size:.9rem;color:#ede9e6;letter-spacing:.03em;margin-bottom:24px}
+#start{border-radius:40px;padding:13px 23px;display:flex;align-items:center;gap:10px;font-size:1rem}
+#start svg{width:17px}
+.arrows{position:absolute;bottom:10%;right:3.5%;display:flex;align-items:center;gap:13px;font-size:.91rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
+.arrows button{border:1px solid #ffffff60;border-radius:50%;padding:0;width:44px;height:44px;background:#12141c75}
+.section-heading{margin:27px 0 12px}
+h2{font-size:1.18rem;letter-spacing:.04em}
+#samples{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+#samples button{border:0;background:none;padding:0;min-width:0;text-align:left;font-size:.91rem;color:#e1e2e7}
+#samples button img{display:block;width:100%;aspect-ratio:1.02;object-fit:cover;border-radius:12px;margin-bottom:11px}
+#samples button.current img{outline:2px solid var(--gold);outline-offset:3px}
+#samples button.current{color:var(--gold)}
+#samples button:hover img{filter:brightness(1.13)}
+.stats{background:transparent;border-color:var(--line);margin:0 0 16px;padding:9px 0}
+.stats button{display:flex;flex:1;justify-content:center;align-items:center;gap:12px;color:#d2d6df;border:0;background:none;border-radius:0;font-size:.9rem;min-width:0;padding:10px 0}
+.stats button+button{border-left:1px solid var(--line)}
+.stats svg{color:var(--gold);width:20px}
+.stats strong{font-size:1.3rem;color:white}
+#playOptions{margin-top:18px;display:flex;align-items:center;gap:16px}
+#playOptions select{width:auto;flex:1}
+#playOptions label{margin:0}
+#resume{margin-left:auto}
+#recent:empty,#homeAlbums:empty{display:none}
+.hint,footer{color:#aaafbd;font-size:.84rem}
+footer{margin-top:32px;text-align:center}
+#detailImage{cursor:zoom-in}
+#detailImage.large{height:auto;cursor:zoom-out}
+#detailMeta,#storageInfo,#spaceStatus{white-space:pre-line;overflow-wrap:anywhere}
+#viewerTop button{padding:8px 13px;white-space:nowrap}
+#viewerBottom{background:#0a0c13da}
+#viewerTop{background:#0a0c13c9}
+#viewerBottom button{background:#ffffff15;border-color:#ffffff24}
+#viewerBottom #prevSlide,#viewerBottom #nextSlide,#favSlide{font-size:1.5rem;padding:0 10px}
+#prevSlide,#nextSlide{line-height:1}
+#emptyHint{text-align:center}
+#home .link{font-size:.86rem}
+@media(min-width:900px){
+ .nav{position:static;background:none;border:0;gap:20px;align-items:center;padding:0;backdrop-filter:none}
+ .nav button{flex-direction:row;font-size:.91rem;gap:7px}
+ .nav button svg{width:18px}
+ .nav button.import{display:none}
+ .nav button.active{box-shadow:0 2px var(--gold);border-radius:0}
+ .header{height:90px}
+}
+@media(max-width:899px){
+ #feature{min-height:340px;aspect-ratio:auto}
+ #samples{grid-template-columns:repeat(3,1fr);gap:18px 12px}
+ .header,main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+}
+@media(max-width:620px){
+ .header{height:calc(64px + env(safe-area-inset-top))}
+ #feature{min-height:0;height:clamp(320px,42svh,420px);border-radius:16px}
+ #feature:after{background:linear-gradient(0deg,#070911f5,transparent 74%)}
+ #cover{object-position:62% center}
+ .caption{padding:20px;max-width:100%;width:100%}
+ #artName{margin:6px 0;font-size:1.84rem}
+ .kicker,#playSummary{font-size:.8rem}
+ #playSummary{margin-bottom:17px}
+ #start{padding:10px 15px;gap:6px;font-size:.9rem}
+ .arrows{right:15px;bottom:22px;gap:8px;font-size:.75rem}
+ .arrows button{min-height:39px;width:39px}
+ #addCard{padding:0 11px;gap:3px;font-size:.8rem;min-height:36px}
+ .brand svg{width:23px}
+ #samples button img{aspect-ratio:4/5;margin-bottom:7px;border-radius:9px}
+ #samples button{font-size:.81rem}
+ .stats button{flex-direction:column;gap:4px;font-size:.79rem}
+ .stats svg{display:none}
+ .section-heading{margin:20px 0 11px;flex-wrap:wrap;gap:6px}
+ h2{font-size:1.05rem}
+ #resume{font-size:.78rem}
+ .hint{font-size:.81rem}
+ .nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ .modal{padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+ #feature.personal #cover{height:64%;top:3%}
+ #feature.personal{height:clamp(400px,58svh,540px)}
+ #feature.personal .caption{padding-top:0}
+ #feature.personal #artName{font-size:1.3rem}
+}
+@media(max-width:375px){.arrows span{display:none}.brand{gap:4px;font-size:1rem}.header{gap:3px}.caption{padding-left:13px}.arrows{right:11px}#addCard{padding:0 8px}}
+.slide-slot.sample-frame{position:relative;overflow:hidden;isolation:isolate}
+.sample-frame img.ambient{position:absolute;inset:0;object-fit:cover;opacity:.49;filter:blur(30px);transform:scale(1.2);z-index:-1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stage.fade .slide-slot img{animation:none}}
+/* Card-first home and immersive viewer */
+#feature,#feature.personal{height:auto;min-height:0;aspect-ratio:auto;display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:0 3%;padding:26px 4%;background:radial-gradient(ellipse at 27% 40%,#59463777,transparent 54%),linear-gradient(130deg,#27242a,#15151d 74%);border:1px solid #ddbe7f25}
+#feature:after,#feature.personal:after{display:none}
+#viewCard{display:block;position:relative;width:100%;min-width:0;min-height:0;height:min(50vh,460px);border:none;background:none;padding:0;touch-action:pan-y;cursor:zoom-in}
+#feature #cover,#feature.personal #cover{margin:auto;position:static;display:block;width:100%;height:100%;object-position:center;object-fit:contain;background:none;filter:drop-shadow(0 6px 12px #0006)}
+#feature .caption{padding:0;width:100%;max-width:none;min-width:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.actions button,#start{display:flex;white-space:nowrap;align-items:center;justify-content:center;border-radius:25px;font-size:.95rem;height:46px;min-height:44px;padding:0 17px}
+#inspect{background:transparent;color:#f5dca4;border:1px solid #efd29499}
+.arrows{right:auto;left:47.3%;bottom:7%}
+.viewTip{font-size:.78rem;color:#b4b3bf;margin:15px 0 0}
+#samples button img{width:100%;aspect-ratio:672/936;object-fit:contain;border-radius:5px}
+#samples button{font-weight:500}
+#reviewDemo{margin:12px 0}
+.viewer{inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;z-index:200;overscroll-behavior:none;outline:0;touch-action:auto}
+.viewer:fullscreen{width:100%;height:100%}
+.viewer .stage{inset:0;padding:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.viewer .stage.layout-1 .slide-slot{width:100%;height:100%;padding:0;border:none;margin:0;overflow:hidden}
+.viewer .stage.layout-1 .slide-slot.fit-edge{display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+.viewer .stage.layout-1:has(.fit-edge){touch-action:pan-x pan-y pinch-zoom}
+.viewer .slide-slot img{display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;max-height:none;max-width:none;object-fit:contain}
+.viewer .slide-slot.fit-edge::-webkit-scrollbar{display:none}
+.viewer .controls{z-index:3;padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+#viewerTop,#viewerBottom{background:#0c0c12de;backdrop-filter:blur(10px)}
+#viewerTop button{font-size:.88rem;padding:6px 11px}
+#viewerInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewerTop #viewerLabel{flex:1}
+#viewerNote{font-size:.7rem}#viewerNote:empty{display:none}
+#viewerBottom .viewer-buttons{margin-bottom:0}
+#viewerBottom button{color:white}
+#viewerTop.invisible,#viewerBottom.invisible{transition:none}
+@media(max-width:850px){
+ #feature,#feature.personal{padding:20px 3%;gap:0 4%}
+ #start,#inspect{font-size:.84rem;padding:0 12px;gap:4px}
+ #feature #artName{font-size:1.8rem}
+ .arrows{bottom:6%;left:48%}
+ .viewTip{font-size:.75rem}
+}
+@media(max-width:660px){
+ #feature,#feature.personal{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:14px 12px;border-radius:16px;background:radial-gradient(ellipse at 50% 26%,#4f403b,transparent 66%),#16171e}
+ #viewCard{height:clamp(235px,43svh,480px)}
+ #feature .caption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 4px;align-items:center}
+ #feature #artName{font-size:1.31rem;margin:0;line-height:1.55;letter-spacing:.02em}
+ #feature #tag{grid-column:1/-1;font-size:.68rem;letter-spacing:.08em;gap:6px}
+ #feature #tag:before{width:17px}
+ #feature #playSummary{font-size:.75rem;grid-column:1/-1;margin:0 0 4px}
+ #feature .arrows{position:absolute;left:auto;right:12px;bottom:127px;height:40px;gap:7px}
+ #feature .arrows button{min-height:38px;width:38px}
+ #feature .arrows span{display:inline}
+ #feature #artName{padding-right:116px;grid-column:1/-1}
+ .actions,.viewTip{grid-column:1/-1}
+ .actions{display:grid;grid-template-columns:1fr 1.18fr;gap:7px}
+ .actions #start,.actions #inspect{padding:0 7px;font-size:.87rem;height:44px}
+ .viewTip{font-size:.68rem;text-align:center;margin:2px 0 0}
+ #samples{gap:15px 10px}
+ #viewerTop {gap:5px}
+ #viewerTop button{padding:6px 8px;font-size:.81rem}
+}
+@media(max-width:365px){
+ #feature .arrows span{display:none}
+ #feature #artName{padding-right:90px;font-size:1.12rem}
+ .actions #start,.actions #inspect{font-size:.77rem;padding:0 3px}
+ .viewTip{font-size:.6rem}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #viewerTop{padding-block:4px}
+ #viewerBottom{padding-block:4px}
+ #viewerBottom .viewer-buttons{margin:0}
+ #viewerInfo{display:none}
+}
+#toggleSamples{display:block;margin:14px auto 2px}
+@media(max-width:660px){
+ #feature .caption{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag tag" "name arrows" "summary summary" "actions actions" "tip tip"}
+ #feature #tag{grid-area:tag}
+ #feature #artName{grid-area:name;padding:0}
+ #feature .arrows{position:static;grid-area:arrows}
+ #feature #playSummary{grid-area:summary}
+ #feature .actions{grid-area:actions}
+ #feature .viewTip{grid-area:tip}
+}
+#erasePanel,#eraseDialog{color:#f4f1eb;border:1px solid #65464a;border-radius:15px;background:#211e25;margin-block:18px}
+#erasePanel summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:bold;padding:16px;color:#ffbab1}
+#erasePanel summary::-webkit-details-marker{display:none}
+#erasePanel summary:after{content:'＋'}
+#erasePanel[open] summary:after{content:'−'}
+.eraseBody{padding:0 16px 18px}
+.eraseBody p,#eraseDialog p,#eraseResult{font-size:.91rem;line-height:1.65;color:#d2cdd5;margin:8px 0}
+#eraseStats,#eraseCount{white-space:pre-line;font-weight:bold;color:#f5d596}
+.eraseChoice{margin-top:16px;padding-top:16px;border-top:1px solid #514047}
+.eraseChoice button{width:100%;margin-top:5px}
+#eraseDialog{width:min(92vw,430px);margin:auto;padding:20px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+#eraseDialog::backdrop{background:#060910d9}
+#eraseDialog h2{margin:0 0 12px;font-size:1.18rem}
+#eraseDialog .eraseWarn{color:#ffb9ac}
+#eraseDialog label{display:block;font-size:.95rem;margin:16px 0 8px}
+#eraseInput{width:100%;font-size:16px}
+.eraseActions{display:flex;gap:10px;margin-top:18px}
+.eraseActions button{flex:1;padding:10px 4px;min-height:46px;font-size:.94rem}
+#eraseConfirm{background:#ffc1b6;border-color:#ffc1b6;color:#461914;font-weight:bold}
+#eraseResult{padding:12px 15px;border-left:3px solid #ddbc80;background:#232934;color:#fff}
+</style></head>
+<body>
+<header class="header">
+<button class="brand" data-go="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1 19 12 12 23 5 12zM3 4l2 3-3 5 3 5-2 3M21 4l-2 3 3 5-3 5 2 3M12 8l2 4-2 4-2-4z"/></svg><span>Card <em>Gallery</em></span></button>
+<nav class="nav" aria-label="メインメニュー"><button data-go="home" class="active"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></svg>ホーム</button><button data-go="collection" class="collection"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>一覧</button><button data-go="import" class="import"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>登録</button><button data-go="albums" class="albums"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM3 11h18"/></svg>アルバム</button><button data-go="settings" class="settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12M9 4h4v4H9zM5 10h4v4H5zM13 16h4v4h-4z"/></svg>設定</button></nav>
+<button id="addCard" data-go="import"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>画像を登録</button>
+</header>
+<main id="main">
+<section id="home" class="view">
+ <div id="feature">
+  <button id="viewCard" aria-label="カードを全画面で見る"><img id="cover" alt=""></button>
+  <div class="caption">
+   <div class="kicker" id="tag">サンプルカード</div>
+   <h1 id="artName">1</h1>
+   <div id="playSummary"></div>
+   <div class="actions"><button id="inspect">全画面で見る</button><button class="primary" id="start"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3l15 9-15 9z"/></svg>スライドショー</button></div><p class="viewTip">鑑賞中はタップで操作、左右スワイプで切り替え</p>
+  <div class="arrows"><button id="prevArt" aria-label="前の作品"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button><span id="counter">1 / 6</span><button id="nextArt" aria-label="次の作品"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+ </div>
+ <div class="section-heading">
+  <h2 id="shelfTitle">サンプルカード</h2>
+  <button id="resume" class="link" hidden>前回の設定で再開</button>
+  <button data-go="settings" id="adjust" class="link"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12M9 4h4v4H9zM5 10h4v4H5zM13 16h4v4h-4z"/></svg>鑑賞設定</button>
+ </div>
+ <div id="samples"></div>
+ <div id="recent" class="card-grid recent"></div>
+ <button hidden class="link" id="toggleSamples"></button><div id="playOptions" hidden><label for="playFilter">再生対象</label><select id="playFilter"></select></div>
+ <div class="section-heading"><h2>マイコレクション</h2><button data-go="data" class="link">データ管理</button></div>
+ <div class="stats">
+ <button id="allCards"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>登録画像 <strong id="total">0</strong></button>
+ <button data-go="albums"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM3 11h18"/></svg>アルバム <strong id="albumCount">0</strong></button>
+ <button id="myFav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21 3.6 12.6C-2 6.2 6 0 12 6.5 18 0 26 6.2 20.4 12.6z"/></svg>お気に入り <strong id="favCount">0</strong></button></div>
+ <div id="homeAlbums" class="album-grid"></div>
+ <p id="emptyHint" class="hint">画像を登録すると、ここに自分のコレクションが表示されます。</p>
+</section>
+<section id="collection" class="view" hidden>
+ <div class="eyebrow">LIBRARY</div><h1>コレクション</h1><div class="panel compact"><label for="search">カード検索</label><input id="search" type="search" placeholder="カード名・セット・作者・ファイル名"><div class="fields"><div><label for="filter">絞り込み</label><select id="filter"></select></div><div><label for="sort">並び順</label><select id="sort"><option value="new">登録日（新しい順）</option><option value="old">登録日（古い順）</option><option value="name">ファイル名順</option></select></div></div></div>
+ <div class="section-heading"><span id="resultCount" class="muted"></span><button id="selectMode" class="secondary small-button">複数選択</button></div>
+ <div id="bulk" class="panel compact" hidden><div class="section-heading"><strong id="selectedCount">0枚選択</strong><button id="selectPage" class="link">このページを選択</button></div><label for="bulkAlbum">アルバム</label><select id="bulkAlbum"></select><div class="button-row"><button id="bulkAdd">追加</button><button id="bulkMove">移動</button><button id="bulkDelete" class="danger">削除</button></div></div>
+ <div id="cards" class="card-grid"></div><div class="pager"><button id="prevPage">前へ</button><span id="pageLabel"></span><button id="nextPage">次へ</button></div>
+</section>
+<section id="import" class="view" hidden>
+ <div class="eyebrow">IMPORT</div><h1>画像を登録</h1><p class="muted">選択した画像だけを端末内にコピーします。元のファイルは変更しません。利用する権利のある画像を選んでください。</p>
+ <div class="panel"><label for="importAlbum">登録先アルバム</label><select id="importAlbum"></select><label for="newImportAlbum">新しいアルバム名（任意）</label><input id="newImportAlbum" placeholder="例：アルバム1" maxlength="80"><label class="check"><input id="folderAlbums" type="checkbox" checked> フォルダ選択時、相対パスからアルバムを作成</label><div class="file-actions"><label class="file-button primary" for="imageFiles">画像を選択（複数可）</label><input id="imageFiles" class="visually-hidden" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple><label id="folderButton" class="file-button" for="folderFiles">フォルダを選択</label><input id="folderFiles" class="visually-hidden" type="file" webkitdirectory directory multiple></div><p class="hint" id="folderHint"></p><p class="hint">WebP・JPEG・PNG対応。1枚40 MiBまで。</p><progress id="importProgress" max="1" value="0" hidden></progress><div id="importReport" role="status" class="report"></div><button id="cancelImport" hidden>登録を中断</button></div>
+ <div class="panel"><h2>Collectorから取り込む</h2>
+<p class="hint">専用の非圧縮ZIPを選択。中断したときは同じファイルを選び直してください。取り込み済みの分は自動でスキップします。</p>
+<label for="collector" class="file-button">Collector ZIPを選択</label><input type="file" id="collector" class="visually-hidden" accept=".zip,application/zip" multiple>
+<progress hidden id="zipMeter"></progress><button hidden id="halt">中断</button><div id="zipReport" class="report" role="status"></div><div class="hint" id="missing"></div></div>
+<div class="panel"><h2>一時鑑賞（保存しない）</h2><p class="muted">旧端末や空き容量が少ない場合向け。アプリを閉じると選択内容は失われます。</p><label for="tempFiles" class="file-button">画像を選択して鑑賞</label><input id="tempFiles" class="visually-hidden" type="file" accept="image/*" multiple></div>
+<button id="reviewDemo" class="secondary full">縦型サンプルを全画面で見る</button><button id="demo" class="secondary full">サンプル6枚をアルバムに登録</button></section>
+<section id="albums" class="view" hidden><div class="eyebrow">ALBUMS</div><h1>アルバム管理</h1><div class="panel"><label for="newAlbum">新規アルバム</label><div class="button-row"><input id="newAlbum" maxlength="80" placeholder="アルバム名"><button id="createAlbum" class="primary">作成</button></div></div><div id="albumList"></div><p class="hint">アルバムを削除してもカード画像は残ります。</p></section>
+<section id="settings" class="view" hidden><div class="eyebrow">PREFERENCES</div><h1>鑑賞設定</h1><div class="panel"><label for="interval">表示間隔</label><select id="interval"><option value="5">5秒</option><option value="10">10秒</option><option value="15">15秒</option><option value="30">30秒</option><option value="60">1分</option><option value="180">3分</option><option value="300">5分</option><option value="600">10分</option><option value="900">15分</option><option value="1800">30分</option><option value="3600">60分</option></select><label for="order">再生順</label><select id="order"><option value="random">ランダム（一巡まで重複なし）</option><option value="name">ファイル名順</option><option value="old">登録日順</option><option value="new">登録日（新しい順）</option></select><label for="layout">表示枚数</label><select id="layout"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="6">ギャラリー（6枚）</option></select><label for="background">鑑賞背景</label><select id="background"><option value="black">黒</option><option value="gray">グレー</option><option value="white">白</option></select><label class="check"><input id="fade" type="checkbox"> フェード効果</label><label class="check"><input id="wake" type="checkbox"> 画面消灯を抑止（対応端末のみ）</label><p class="hint" id="wakeHint"></p><label for="hideAfter">操作メニューの非表示時間</label><select id="hideAfter"><option value="3">3秒</option><option value="5">5秒</option><option value="10">10秒</option><option value="0">非表示にしない</option></select><button id="saveSettings" class="primary">設定を保存</button></div><button data-go="data" class="secondary full">データ管理・バックアップ</button></section>
+<section id="data" class="view" hidden><div class="eyebrow">LOCAL DATA</div><h1>データ管理</h1><div class="panel"><h2>保存状況</h2><p id="storageInfo" class="muted"></p><div id="breakdown" class="report"></div><p id="quotaInfo" class="hint"></p><div id="spaceStatus" class="hint"></div><label for="limit">アプリの保存上限（MiB・空欄で自動）</label><div class="button-row"><input id="limit" type="number" min="1" inputmode="numeric"><button id="saveLimit">上限を保存</button></div><div id="persistStatus"></div><button id="persist">永続ストレージを要求（対応端末）</button><p class="hint">ブラウザ保存領域は消去される可能性があります。元画像・バックアップは「このiPhone内」等に保存してください。</p></div><div class="panel"><h2>サムネイル</h2><div class="button-row"><button id="clearThumbs">削除</button><button id="regen">再生成</button></div><div id="thumbLog" role="status"></div></div><div class="panel"><h2>バックアップ（ZIP）</h2><p id="backupDate" class="hint"></p><p class="muted">画像・分類・お気に入り・設定を保存します。分割時は各ZIPを順番にダウンロードしてください。</p><label for="batchSize">1ファイルの目安</label><select id="batchSize"><option value="32">32 MB（旧端末推奨）</option><option value="64">64 MB</option><option value="128">128 MB</option></select><button id="planBackup" class="primary">バックアップを準備</button><div id="backupParts"></div><progress id="backupProgress" max="1" value="0" hidden></progress><div id="downloadReady"></div><p class="hint">iOSで保存先がクラウドにならないよう「このiPhone内」を選択してください。古いSafariでダウンロードできない場合は共有メニューから保存を試してください。</p></div><div class="panel"><h2>復元・端末移行</h2><p class="muted">このアプリが作成したZIPを選択。既存画像は保持し、重複画像の分類・お気に入りは統合します。</p><label class="check"><input id="restoreSettings" type="checkbox" checked> バックアップ内の鑑賞設定も復元</label><label for="restoreFiles" class="file-button">バックアップZIPを選択</label><input id="restoreFiles" class="visually-hidden" type="file" accept=".zip,application/zip" multiple><div id="restoreReport" class="report" role="status"></div></div><details id="erasePanel">
+ <summary>保存データの削除・初期化</summary>
+ <div class="eraseBody">
+ <p id="eraseStats"></p>
+ <p>このブラウザで保存領域を共有する旧版にも反映されます。他のタブを閉じ、必要な画像は先にバックアップしてください。</p>
+ <p>端末の元画像、保存済みZIP、HTML本体、数字のサンプルは残ります。</p>
+ <div class="eraseChoice"><strong>鑑賞設定を残す</strong>
+ <p>登録画像、サムネイル、アルバム、お気に入り、取込履歴、前回の再生記録を削除します。鑑賞設定と保存上限は維持します。</p>
+ <button class="danger" id="eraseImages" disabled>登録画像を一括削除…</button></div>
+ <div class="eraseChoice"><strong>最初の状態に戻す</strong>
+ <p>上記に加え、鑑賞設定、保存上限、バックアップ保存日時の記録も消去します。</p>
+ <button id="reset" class="danger" disabled>保存データを完全に初期化…</button></div>
+ </div>
+</details>
+<p role="status" id="eraseResult" hidden></p>
+<dialog id="eraseDialog" aria-labelledby="eraseTitle" aria-describedby="eraseWhat">
+<h2 id="eraseTitle"></h2>
+<p id="eraseCount"></p>
+<p id="eraseWhat"></p>
+<p class="eraseWarn">この操作は取り消せません。端末の元画像と保存済みZIPは残ります。</p>
+<label for="eraseInput" id="eraseLabel"></label>
+<input id="eraseInput" type="text" autocomplete="off" spellcheck="false" autocorrect="off">
+<div class="eraseActions"><button id="eraseCancel" autofocus>キャンセル</button><button id="eraseConfirm" disabled></button></div>
+<p id="eraseStatus" role="status" hidden></p>
+</dialog>
+<p class="hint">Card Gallery v1.4.0 · 広告なし・画像の外部送信なし</p>
+<div class="panel"><h2>画像の利用について</h2>
+<p class="hint">Card Gallery は個人の画像を鑑賞するためのアプリです。特定のゲームや出版社の公式アプリではなく、提携・協賛もありません。</p>
+<p class="hint">取り込んだ画像の権利は各権利者に帰属します。公開や再配布の前に、画像ごとの利用条件を確認してください。個人の画像やバックアップは公開用のフォルダに入れないでください。</p></div></section>
+<footer id="offline" role="status">単体HTML版 ・ このブラウザに保存</footer></main>
+
+<div id="toast" role="status" hidden></div>
+<div id="viewer" role="dialog" aria-modal="true" tabindex="-1" class="viewer black" hidden aria-label="カード鑑賞"><div id="stage" class="stage layout-1"></div><div id="viewerTop" class="viewer-top controls invisible"><button id="exitViewer">‹ 終了</button><span id="viewerLabel"></span><button id="cardInfo">詳細</button><button id="fullScreen">全画面</button><button id="fit">画面を埋める</button></div><div id="viewerBottom" class="viewer-bottom controls invisible"><div id="viewerInfo"></div><div class="viewer-buttons"><button id="prevSlide" aria-label="前のカード">‹</button><button id="togglePlay">一時停止</button><button id="nextSlide" aria-label="次のカード">›</button><button id="favSlide" aria-label="お気に入り">☆</button></div><div id="viewerNote"></div></div></div>
+<div id="detail" class="modal" hidden role="dialog" aria-modal="true" aria-label="カード詳細"><div class="modal-content"><div class="section-heading"><h2 id="detailTitle"></h2><button id="closeDetail">閉じる</button></div><button class="link" id="zoom">拡大表示</button><img id="detailImage" alt="カード画像"><p id="detailMeta" class="muted"></p><div class="button-row"><button id="detailFav">☆ お気に入り</button><button id="detailDelete" class="danger">削除</button></div><div id="detailAlbums"></div><button id="saveDetailAlbums" class="primary full">所属アルバムを保存</button></div></div>
+<noscript>JavaScriptを有効にしてください。</noscript>
+<script>window.embeddedArt=["data:image/webp;base64,UklGRhwCAABXRUJQVlA4TBACAAAvn8LpAIXs2LZN21rXtm8Atm0zBdvPZgq2bfzZtm1lcG3fvc/TfOgR/Z+AAfyP//E//sf/+B//43/8j//xP/7H//gf/+N//I//8T/+x//4H//jf/yP//E//sf/+B//43/8j//xP/7H//gf/+N//I//8T/+x//4H//jf/yP//E//sf/+B//43/8j//x/9+Mu26vWzKlG0RPz72NdVHmaopjpU7vwy2NsZZKixKn78m2lgRrpVlh0/9857RkW6VtOdP/as+MNHulQxnzdv/sTEelV/Hy4dC8bGela8ny+ejCPDelf6Hy7cSSQk9lIAXKyeUl3sqQChQXZWDxH/77R5SNtWCyjm/e+rgvUyZZxTVuedg7MFIeWcY0bHrQMzBOUWQRXbfxXs/ARKWQeWTt+rvdA5MqgMwjqtfd7h6YfNljFla15lbXwBSLHdPQitU3Oge0KHFMg8tXXu8Y0Kyw8QgqXXG1fUDbwqZzQIfCRpf4D//hP/yH//Af/sN/+A//4T/8h//wH/7Df/gP/+E//If/8B/+w38g4cIRjYdMic8RjZ8RErHq+x2I//Af/uNQ+B//43/8j//xP/7H//gf/+N//I//8T/+x//4H//jf/yP//E//sf/+B//43/8j//xP/7H//gf/+N//I//8T/+x//4H//jf/yP//E//sf/+B//43/8j//xP/7H//gf/+N/MQ4=", "data:image/webp;base64,UklGRsYGAABXRUJQVlA4TLkGAAAvn8LpAOWQSdu0/r13OyMiwa0k+AAtatuOt9KTpFa2bdu2bdu2x7Zt2/bMtm3bVpu6Sd7Dmefv35NnFNH/CQAKxN9/FBETYP/73//+97///e9///vf//73v//973//+9///ve///3vf//73//+97///e9///vf//73v//973//+9///ve///3vf//73//+97///e9///vf//9rP3z11MEd65f9+P3Pvy9fv+fE1RwZSt703gMz+jUtE4U/6ylQtfWwW1768UhQdwIrX5zZsQT40bWGPr7sptrkbHtlfE0vnOypOf3TiyqTsez2FjHIlZ4Gd24Iq0vOhgc7xCBXl1qwSVguvNEnCW5Y7cnLkrLnoaYeuGbUiG1iEloxtzzctt2vQrJxXnG4cstlGrL7tvJw76775OPUAzXg7hGzbypH5qddvHD/Et/Ixo7ZBZBHDr6mGOkvNkAeWmqFYOxA3uq9JyxOQO9kdUK14+qEYtvUCQnL1QmxS9UJsX+oExK2qBMKH1YnVLkpK0Vbjbn1ha9X7jp1PZAVSr929vDWr59bNKSa13HoEdKThNaz3tySbH91YPUzveKchXu0pPToV3YGjZ7x88zCTvKtlZGkga8cNsdmfdLOOSibLCEV5i3NNofvH+pxCqbrR8Vbtlqu3NnLKZ512lFwxgbLvX+UcwZqh3TD1/ObbMvVgRkeR+BN1Sh9zxnL/UsLOqJ4qmS0+TJorni8thPwhF5ET9hlrhno54RiGWKR79YL5qbBoQ7Ay1JR/MkUc9ngMAfUEIrSL2SY+wYH8rBKJUq/mmWunFaPN0Ijij6XaW59qjAtPk0g8j+SZi6+wsPCp/IQveC6uftM2iBx2DXypLl9SmmWP0cb8sQfWFgtP9aSdaf+/M7qoD/WgpQQ1J/PSNilPxl+0of6Y5NItwnQClJfAcqK5dQRIOvA8SvQ/RwkC9BS0hEBOkXaJEDhGM6vAmTVOZ8rUDfOhwo0iPO2Ao3jvKZAszhvKdBizgcKNIfzuQJN4fyiQEM4mxWoNeeoAlXiBAQoK4JS0AR4L6gNFOgTziAFms25R4Eacb4QoOs+ziEB+hjUAmEBGsnpafqbnsh5WIA+A3eLAPXgFAzpzwkvZ7jp7xJwv9SflPyc+HT9eRTcoSa/6UVJv+rPw+CWCcnPVT/pPpPfOeDGXJKf3RGkySa/rcH1HpCft0EeYep7Ph/Jd0h++oA8ztT3A5DjzqjPST/rbhPfUGuQS6Sqz4Ngf2Liu9rH6mLie7kEyDFHxSfUGeyHTHzvArthjvh862FF7THtPZAI9kOmvTergt08qD3BbmAnHTftnQP6B6a9r4E+wrR3aSStSor27PGDHbPLpPd8adDfMOkN1Ad9jElvTnfQ66drzzjQC5ww6b0FdO/vJr1Pgv+USe/bHt4ck96vfKAPC0vPb1Ggd8k25V0bB3rzNFPebX7Q61w35d1XCPTKF015jxQHvfQpU95TZUEvesiU93wl0PPvNuW9XB30xE2mvNfrgh670pQ3uRHoUb+a8gZagB7xtSlvelvQvR+Z8mZ2Bt3zhilvVk/wnzflzekH/qOmvMHB4N9tyhsaAf5iU97wWPBnmvKGJ4M/MSw9M8AfGTLlnQP+wKAp70Lwe2Wb8t4CfudMU947wW+TZsp7L/jNAqa8D4Lf4KYp7yPg175qyvsE+NUumfI+A36lc6a8z4Nf7rQp70vglzpuyvuqh1fskCnvGx7QC+8z5X3bA3qBnaa873lB92815f3QC3rCelPeT3ygx60y5f3cB3rMUlPeryJAj/rZlPfbSNAjvzXl/SEKdN8Xprw/R4Pu/dCU97do0D1vm/IujQX/VVPeFXHgP2fKuzoe/MdNedclgP+AKe/GJPDvMuXd4gf/FlPe7fnBn2fKu6sg+DNMefcWAn9SWHkOFAV/TMiE93Bx8IcFTXiPlgR/YI4J74ky4PfJNuE9XQ787lkmvOcqgd8pw4T3QlXw26ab8F6uAX7LgAnv1TrgN00x4b1eH/wGN0x4kxuDX/eaCW+gOfg1L5vwprUBv+pFE96MjuBXOmfCm9kN/PKnTXize4Nf5oQJb3AQ+CWPmvCGRoBf7JAJb3g8+IX3mfJOA7/gblPeueDn327Keyv4/i2mvPeCn7jBlPcx8OPXmPK+DQfO/SYv3KsLE52QNy7833/+85+e/O9///vf//73v//973//+9///ve///3vf//73//+97///e9///vf//73v//973//+9///ve///3vf//73//+97///e9///vf//73v//97//GAgA=", "data:image/webp;base64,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", "data:image/webp;base64,UklGRmgEAABXRUJQVlA4TFwEAAAvn8LpAAUlatuOR9KTpFzntG332LZt27NLrca2VrbtWdm2bbPt7r+UPNtnPPMMnoj+TwDj//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+/3fmY/CL7DGe1yvm1L0CzOlUmNN7TebUuxrM6VyY0yct5lRfD+Z0Iczpy3Z32hTmdBXM6fu+7rQtzOlmmNP0ge60K8zpHpjT7KHutB/M6QGY0/xR7nQ4zOkJmNOi8arm1V2oA+rT9zWhF8qqZbtNqJgKcfklmtDRUHfQhF6rqEYvMKHu5aG+nyZ0CtR70oTebVQNmG5CvatBfR1N6FyoN6EJfdyiav3chGrrQn0eTegCqFfuMaEv21WV12lCm0J9JE3oSqjHLzah7/rIHqUJbQP1ATShm6AePMuEpg2Q3UoT2hXqrWlCd0Pd/rUJzR4qu4AmtC/Ua9RM6H6oG9+lB80fKTuBJnQY1FMKE3oc6tLT9KBF42WH04Q6oB4+14SeL8vuoQcVU6DeiSZ0NNR9vjeh1yqyy+lB3ctDvV7dhE6GuvkjetC7jbLT6UG9q0G9bJcJnQN1+UV60Mctsio9qLYO1KMXmNAFkN9HD/qyXbYnPai+CdT9p5nQlZBfRw/6ro9sE5rQNlC3fm5CN0J+Hj1o2gDZSj0mtCvUldfpQXdBfgQ9aNYQ2fjFJrQv5I/Sg+6H/AB60LyRssGzTOhQyG+lBz0O+Vb0oEXjZe1fm1AV8gvoQc+VZGvUPKiYAnXju/SgoyA/nh70akU2pfCgruWgLj1NDzoZ8sPpQe80yobP9aDeVSG/hx50NuQ70oM+bpb1+d6DautAfjk96HzI16t70BdtsqaPaEH1jSE/jR50BeTLdnnQt31k5RfpQVtDXqUH3Qj56AUeNG2A7j560C6Q70kPuhPy/tM8aNYQ3XX0oH0g34QedB/krZ950LyRunPpQYdCvlKPBz0GeeV1WtDCcboj6EFVyMcv9qDnSrpHaEHFFMgPoAcdCfngWR70akV3Ky2oaznIt6IHnQR5+9ce9Haj7nxaUM8qkK9e86CzIW98hxb0UbPueFpQbW3IpxQedD7kpadpQV+06Q6nBdU3hnz4XA+6HPp7aEHf9tHtSA/aGvI+33vQDdBfRgv6qb9u3boH7Qx504e0oDuhP40etJlumS4T2lRWfpHmVKU5DZ9R/Fbu/fMsKn7eXmv4Y3h1/Bf/xX8x02//vj9PDw04/ov/4r/4L/6L/+K/+O+P872n/Kw1B4r/4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//g//o//4//4P/6P/+P/+D/+j//j//jfeAE=", "data:image/webp;base64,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", "data:image/webp;base64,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"];
+/* Minimal ZIP STORE writer/reader. No external libraries. UTF-8 paths in this app are ASCII. */
+(function(g){'use strict';var table=new Uint32Array(256);for(var i=0;i<256;i++){var c=i;for(var j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;table[i]=c>>>0;}
+function crc(a){var c=0xffffffff;for(var i=0;i<a.length;i++)c=table[(c^a[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function utf(s){var a=unescape(encodeURIComponent(s)),b=new Uint8Array(a.length);for(var i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return b;}
+function dec(a){var s='';for(var i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return decodeURIComponent(escape(s));}
+function header(n){var b=new Uint8Array(n),v=new DataView(b.buffer);return {b:b,u:function(o,x){v.setUint16(o,x,true);},w:function(o,x){v.setUint32(o,x,true);}};}
+function writer(){var chunks=[],central=[],offset=0,cs=0,n=0;return {add:function(name,buf){var a=buf instanceof Uint8Array?buf:new Uint8Array(buf),p=utf(name),h=header(30),d=header(46),sum=crc(a);if(n>=65534||offset+a.length>0xffffffff-100000)throw Error('ZIP容量上限');h.w(0,0x04034b50);h.u(4,20);h.u(6,0x800);h.w(14,sum);h.w(18,a.length);h.w(22,a.length);h.u(26,p.length);d.w(0,0x02014b50);d.u(4,20);d.u(6,20);d.u(8,0x800);d.w(16,sum);d.w(20,a.length);d.w(24,a.length);d.u(28,p.length);d.w(42,offset);chunks.push(h.b,p,a);central.push(d.b,p);offset+=30+p.length+a.length;cs+=46+p.length;n++;},finish:function(){var e=header(22);e.w(0,0x06054b50);e.u(8,n);e.u(10,n);e.w(12,cs);e.w(16,offset);return new Blob(chunks.concat(central,[e.b]),{type:'application/zip'});}};}
+function read(buf){var a=new Uint8Array(buf),v=new DataView(buf),pos=0,files=Object.create(null);let entries=0;const seen=new Set();while(pos+4<=a.length){var sig=v.getUint32(pos,true);if(sig===0x02014b50||sig===0x06054b50)break;if(sig!==0x04034b50||pos+30>a.length)throw Error('ZIP形式が不正です');var flags=v.getUint16(pos+6,true),method=v.getUint16(pos+8,true),sum=v.getUint32(pos+14,true),size=v.getUint32(pos+18,true),orig=v.getUint32(pos+22,true),nl=v.getUint16(pos+26,true),el=v.getUint16(pos+28,true),start=pos+30+nl+el;if(method!==0||flags&9||size!==orig||start+size>a.length)throw Error('このアプリの非圧縮ZIPのみ復元できます');var name=dec(a.subarray(pos+30,pos+30+nl)),data=a.subarray(start,start+size);const key=name.normalize("NFC").toLowerCase();
+if(++entries>501 || seen.has(key)||name.length>500||/[\\:\x00-\x1f]/.test(name)||name.split('/').some(part=>!part||part==='..'||part==='.')||
+   (name==='manifest.json'?size>8*1048576:size>40*1048576))throw Error('ZIPのパスまたは容量が不正です');
+seen.add(key);
+if(crc(data)!==sum||Object.prototype.hasOwnProperty.call(files,name))throw Error('ZIP破損または重複ファイル');files[name]=data;pos=start+size;}const end=a.length-22;
+if(end<pos || v.getUint32(end,true)!==0x06054b50 || v.getUint16(end+10,true)!==entries || v.getUint32(end+16,true)!==pos)throw Error('ZIPの末尾が不正です');
+for(let i=0;i<entries;i++){
+ if(pos+46>end||v.getUint32(pos,true)!==0x02014b50||(v.getUint32(pos+38,true)>>>28)===10)throw Error('ZIPの索引またはリンクが不正です');
+ pos+=46+v.getUint16(pos+28,true)+v.getUint16(pos+30,true)+v.getUint16(pos+32,true);
+}
+if(pos!==end)throw Error('ZIPの索引が不正です');
+if(!files['manifest.json'])throw Error('バックアップ情報がありません');return files;}
+g.GalleryZIP={writer:writer,read:read,utf:utf,decode:dec,crc:crc};})(window);
+
+(function(){'use strict';
+var $=function(id){return document.getElementById(id);}, db, cards=[], albums=[], current='home', selected={}, multi=false, page=0, PAGE=30, detailId=null, detailURL=null, gridURLs=[], renderVersion=0, busy=false, cancelled=false, toastTimer, downloadURL=null, backupPlan=null, session=null, slideTimer, hideTimer, wakeLock=null, renderSlideVersion=0, slideURLs=[], lastFilter='all', lastSettings=null, sortCollator=typeof Intl!=='undefined'&&Intl.Collator?new Intl.Collator('ja',{numeric:true,sensitivity:'base'}):null;
+var defaults={interval:60,order:'random',layout:1,background:'black',fade:false,wake:true,hideAfter:5}, settings=Object.assign({},defaults);
+function el(tag,txt,cls){var n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function text(id,t){$(id).textContent=t;}
+function show(id,b){$(id).hidden=!b;}
+function on(id,evt,fn){$(id).addEventListener(evt,fn);}
+function toast(t){text('toast',t);show('toast',true);clearTimeout(toastTimer);toastTimer=setTimeout(function(){show('toast',false);},3500);}
+function error(e){return e&&e.message?e.message:String(e);}
+function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);}
+function readFile(f){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=function(){reject(r.error||Error('ファイル読み込み失敗'));};r.readAsArrayBuffer(f);});}
+// Keep previous local database and preference keys for in-place upgrades.
+function openDB(){return new Promise(function(resolve,reject){var r=indexedDB.open('MTGDigitalGallery',1);r.onupgradeneeded=function(){var d=r.result;d.createObjectStore('cards',{keyPath:'id'});d.createObjectStore('images',{keyPath:'id'});d.createObjectStore('thumbs',{keyPath:'id'});d.createObjectStore('albums',{keyPath:'id'});};r.onsuccess=function(){db=r.result;db.onversionchange=function(){db.close();toast('別画面でデータベースが更新されました。再読み込みしてください。');};resolve();};r.onerror=function(){reject(r.error);};});}
+function req(store,method,arg){return new Promise(function(resolve,reject){var tx=db.transaction([store],'readonly'),r=tx.objectStore(store)[method](arg);r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error);};});}
+function all(store){return new Promise(function(resolve,reject){var tx=db.transaction([store],'readonly'),s=tx.objectStore(store),out=[],r=s.openCursor();r.onsuccess=function(){var c=r.result;if(c){out.push(c.value);c.continue();}else resolve(out);};r.onerror=function(){reject(r.error);};});}
+function write(stores,fn){return new Promise(function(resolve,reject){var tx=db.transaction(stores,'readwrite');tx.oncomplete=function(){resolve();};tx.onabort=tx.onerror=function(){reject(tx.error||Error('保存に失敗しました。空き容量を確認してください。'));};try{fn(tx);}catch(e){try{tx.abort();}catch(_){}reject(e);}});}
+function put(store,obj){return write([store],function(tx){tx.objectStore(store).put(obj);});}
+function saveCard(c,img){return write(['cards','images','thumbs'],function(tx){tx.objectStore('cards').put(c);tx.objectStore('images').put({id:img.id,data:img.data});if(img.thumb)tx.objectStore('thumbs').put({id:img.id,data:img.thumb});});}
+function removeCards(ids){return write(['cards','images','thumbs'],function(tx){ids.forEach(function(id){tx.objectStore('cards').delete(id);tx.objectStore('images').delete(id);tx.objectStore('thumbs').delete(id);});});}
+function loadSettings(){try{settings=validated(JSON.parse(localStorage.getItem('mtg.settings')||'{}'));lastFilter=localStorage.getItem('mtg.lastFilter')||'all';lastSettings=JSON.parse(localStorage.getItem('mtg.lastSettings')||'null');if(lastSettings)lastSettings=validated(lastSettings);}catch(e){settings=Object.assign({},defaults);}}
+function validated(s){s=s||{};var o=Object.assign({},defaults);if([5,10,15,30,60,180,300,600,900,1800,3600].indexOf(Number(s.interval))>=0)o.interval=Number(s.interval);if(['random','name','old','new'].indexOf(s.order)>=0)o.order=s.order;if([1,2,3,6].indexOf(Number(s.layout))>=0)o.layout=Number(s.layout);if(['black','gray','white'].indexOf(s.background)>=0)o.background=s.background;if(typeof s.fade==='boolean')o.fade=s.fade;if(typeof s.wake==='boolean')o.wake=s.wake;if([0,3,5,10].indexOf(Number(s.hideAfter))>=0)o.hideAfter=Number(s.hideAfter);return o;}
+function localSet(k,v){try{localStorage.setItem(k,v);}catch(e){toast('設定を永続保存できませんでした。');}}
+function persistSettings(){localSet('mtg.settings',JSON.stringify(settings));}
+function sync(){return Promise.all([all('cards'),all('albums')]).then(function(a){cards=a[0];albums=a[1];albums.sort(function(x,y){return compare(x.name,y.name);});refresh();});}
+function compare(a,b){return sortCollator?sortCollator.compare(a,b):a.localeCompare(b);}
+function getCard(id){return cards.filter(function(c){return c.id===id;})[0];}
+function getAlbum(id){return albums.filter(function(a){return a.id===id;})[0];}
+function filterCards(f){return cards.filter(function(c){return f==='all'||(f==='fav'&&c.fav)||(f==='none'&&!c.albums.length)||c.albums.indexOf(f)>=0;});}
+function sorted(a,order){a=a.slice();if(order==='random'){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}return a.sort(function(x,y){return order==='name'?compare(x.name,y.name)||(x.created-y.created):order==='old'?x.created-y.created||compare(x.name,y.name):y.created-x.created||compare(x.name,y.name);});}
+function fillSelect(id,mode){var n=$(id),old=n.value;clear(n);var opts=mode==='filter'?[['all','全カード'],['fav','お気に入り'],['none','未分類']]:[['none','未分類／指定なし']];opts.concat(albums.map(function(a){return[a.id,a.name];})).forEach(function(a){var o=el('option',a[1]);o.value=a[0];n.appendChild(o);});if(Array.prototype.some.call(n.options,function(o){return o.value===old;}))n.value=old;}
+function refresh(){if(current==='import')showParts();['playFilter','filter'].forEach(function(x){fillSelect(x,'filter');});['importAlbum','bulkAlbum'].forEach(function(x){fillSelect(x,'album');});text('total',cards.length.toLocaleString());text('albumCount',albums.length);text('favCount',cards.filter(function(c){return c.fav;}).length);text('playSummary',(settings.interval>=60?settings.interval/60+'分':settings.interval+'秒')+'間隔　/　'+({random:'ランダム',name:'ファイル名順',old:'登録日順',new:'新着順'}[settings.order])+'　/　'+settings.layout+'枚表示');$('start').disabled=!cards.length;$('resume').disabled=!cards.length;show('emptyHint',!cards.length);if(current==='home')renderHome();if(current==='collection')renderCollection();if(current==='albums')renderAlbums();if(current==='data')storage();}
+function go(name){if(busy){toast('処理中は画面を切り替えられません。');return;}$('erasePanel').open=false;show('eraseResult',false);current=name;Array.prototype.forEach.call(document.querySelectorAll('.view'),function(n){n.hidden=n.id!==name;});Array.prototype.forEach.call(document.querySelectorAll('.nav button'),function(n){n.classList.toggle('active',n.getAttribute('data-go')===name||(name==='data'&&n.getAttribute('data-go')==='settings'));});if(name!=='home'&&name!=='collection'){release(gridURLs);renderVersion++;}if(name==='settings')fillSettings();if(name==='collection'){page=0;multi=false;selected={};}refresh();window.scrollTo(0,0);}
+function release(list){list.forEach(function(u){URL.revokeObjectURL(u);});list.length=0;}
+function asURL(buf,type){return URL.createObjectURL(new Blob([buf],{type:type||'image/jpeg'}));}
+function formatSize(n){return n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
+function renderGrid(n,list,version){clear(n);if(!list.length){n.appendChild(el('div','カードがありません','empty'));return;}list.forEach(function(c){var tile=el('div',undefined,'card-tile'),b=el('button',undefined,'card-open'),img=el('img',undefined,'thumb');img.alt=c.name;img.setAttribute('loading','lazy');b.appendChild(img);b.appendChild(el('span',c.name,'card-name'));b.addEventListener('click',function(){if(multi&&current==='collection'){toggleSelect(c.id);return;}viewOne(c,current==='collection'?collectionList():focusList);});tile.appendChild(b);if(multi&&current==='collection'){var ck=el('input');ck.type='checkbox';ck.checked=!!selected[c.id];ck.setAttribute('aria-label',c.name+'を選択');var l=el('label',undefined,'select-check');l.appendChild(ck);tile.appendChild(l);if(ck.checked)tile.classList.add('selected');ck.addEventListener('change',function(){toggleSelect(c.id);});}else{var f=el('button',c.fav?'★':'☆','favorite');f.setAttribute('aria-label','お気に入り切替');f.addEventListener('click',function(){toggleFav(c.id);});tile.appendChild(f);}n.appendChild(tile);req('thumbs','get',c.id).then(im=>im||req('images','get',c.id)).then(function(im){if(!im||version!==renderVersion)return;var u=asURL(im.data,c.thumbSize?'image/jpeg':c.type);gridURLs.push(u);img.src=u;}).catch(function(){});});}
+const samples = ['1','2','3','4','5','6'].map((name, i) => ({
+  name, url: window.embeddedArt[i], id: 'art-'+i, created: i, type: 'image/webp'
+}));
+let focusIndex = 0, focusList = [], coverURL, coverVersion = 0;
+function setCover(next) {
+  const stamp = ++coverVersion;
+  if (!focusList.length) return;
+  focusIndex = (next + focusList.length) % focusList.length;
+  const item = focusList[focusIndex];
+  text('counter', (focusIndex + 1) + ' / ' + focusList.length);
+  text('artName', item.name.replace(/\.(webp|jpe?g|png)$/i,''));
+  document.querySelectorAll('#samples button').forEach((b,i) => {
+    b.classList.toggle('current', i === focusIndex);
+    b.setAttribute('aria-pressed', String(i === focusIndex));
+  });
+  if (coverURL) URL.revokeObjectURL(coverURL);
+  coverURL = null;
+  $('cover').alt = item.name;
+  if (item.url) $('cover').src = item.url;
+  else req('images','get',item.id).then(im => {
+    if (stamp !== coverVersion || !im) return;
+    coverURL = asURL(im.data,item.type);
+    $('cover').src = coverURL;
+  }).catch(e=>toast(error(e)));
+}
+const oldDemoHashes=new Set(["149998-3688f553", "125070-e5b3da72", "122534-2f3bd14a", "154638-ecc04193", "121624-1d1d8844", "144494-f25bb7ae"]);
+let sampleOverride=null;
+function renderHome(){
+  release(gridURLs);
+  const version = ++renderVersion;
+  const demo = !cards.length || (sampleOverride ?? cards.every(c=>oldDemoHashes.has(c.hash)));
+  show('toggleSamples',!!cards.length);
+  text('toggleSamples',demo?'登録画像に切り替え':'縦型サンプルに切り替え');
+  const f = $('playFilter').value || 'all';
+  const list = sorted(filterCards(f),'new');
+  if (cards.length && !list.length && f !== 'all') {
+    $('playFilter').value='all';
+    toast('この分類には画像がありません');
+    return renderHome();
+  }
+  const lastId=focusList[focusIndex]?.id;
+  focusList = demo ? samples : list;
+  $('feature').classList.toggle('personal',!demo);
+  text('tag',demo ? 'サンプルカード  ·  672 × 936' : $('playFilter').selectedOptions[0].textContent);
+  text('shelfTitle',demo?'サンプルカード':'最近の画像');
+  show('samples',demo);
+  show('recent',!demo);
+  show('playOptions',!demo);
+  show('resume',!demo && !!lastSettings);
+  show('adjust',demo || !lastSettings);
+  show('prevArt',focusList.length>1);
+  show('nextArt',focusList.length>1);
+  $('start').disabled=false;
+  clear($('samples'));
+  if(demo) samples.forEach((s,i)=>{
+    const b=el('button'), img=el('img');
+    img.src=s.url; img.alt='';
+    b.append(img,document.createTextNode(s.name));
+    b.onclick=()=>{setCover(i);viewOne(s,samples,true)};
+    $('samples').appendChild(b);
+  });
+  else renderGrid($('recent'),list.slice(0,6),version);
+  setCover(Math.max(0,focusList.findIndex(x=>x.id===lastId)));
+  clear($('homeAlbums'));
+  albums.forEach(a=>{
+    const b=el('button',undefined,'album-tile');
+    b.append(el('strong',a.name),el('small',filterCards(a.id).length+'枚'));
+    b.onclick=()=>start(a.id,settings);
+    $('homeAlbums').appendChild(b);
+  });
+}
+function startHome(){
+  if(!focusList.length) return;
+  start($('playFilter').value||'all',settings,null,focusList[focusIndex],focusList===samples);
+}
+function bindGallery(){
+  const inspect=()=>viewOne(focusList[focusIndex],focusList,focusList===samples);
+  on('inspect','click',inspect);
+  on('viewCard','click',inspect);
+  on('toggleSamples','click',()=>{sampleOverride=focusList!==samples;renderHome();window.scrollTo(0,0)});
+  on('reviewDemo','click',()=>viewOne(samples[0],samples,true));
+  on('prevArt','click',()=>setCover(focusIndex-1));
+  on('nextArt','click',()=>setCover(focusIndex+1));
+  on('playFilter','change',renderHome);
+  on('allCards','click',()=>{$('filter').value='all'; $('search').value='';go('collection')});
+  on('myFav','click',()=>{$('filter').value='fav'; $('search').value='';go('collection')});
+  let origin;
+  on('feature','touchstart',e=>{origin=e.touches[0].clientX});
+  on('feature','touchend',e=>{
+    const delta=e.changedTouches[0].clientX-origin;
+    if(Math.abs(delta)>50) setCover(focusIndex+(delta<0?1:-1));
+  });
+  function zoom(){
+    const expanded=$('detailImage').classList.toggle('large');
+    text('zoom',expanded?'全体表示':'拡大表示');
+  }
+  on('zoom','click',zoom);
+  on('detailImage','click',()=>{const c=getCard(detailId);closeDetail();if(c)viewOne(c,cards)});
+  on('demo','click',async()=>{
+    if(!beginBusy()) return;
+    try {
+      const files=[];
+      for(const s of samples) {
+        const image=await (await fetch(s.url)).blob();
+        files.push(new File([image],s.name+'.webp',{type:s.type}));
+      }
+      $('newImportAlbum').value='サンプルカード';
+      endBusy();
+      importFiles(files,false);
+    }catch(e){endBusy();toast(error(e))}
+  });
+  on('collector','change',function(){
+    const files=Array.from(this.files);
+    this.value='';
+    if(files.length) importCollector(files);
+  });
+  on('halt','click',()=>{cancelled=true});
+  on('saveLimit','click',()=>{
+    const value=$('limit').value;
+    if(!$('limit').checkValidity() || value && (!Number.isSafeInteger(+value)||+value<1))return toast('正の整数で指定してください');
+    localSet('mtg.limit',value);storage();toast('上限を保存しました');
+  });
+  on('clearThumbs','click',()=>manageThumbs(false));
+  on('regen','click',()=>manageThumbs(true));
+}
+const MiB=1048576;
+function cardDetails(c){
+  const item=c.collector;
+  if(!item)return '';
+  return '\n'+[item.nameJa,item.name,item.setCode,item.number,item.lang,item.artist,item.rarity,item.face,item.kind].filter(Boolean).join(' · ');
+}
+function saved(key){
+  try{return localStorage.getItem('mtg.'+key)||''}catch(e){return ''}
+}
+function bytesIn(items){
+  return items.reduce((sum,c)=>sum+c.size+(c.thumbSize||0),0);
+}
+function checkLimit(extra){
+  const max=Number(saved('limit'))*MiB;
+  if(max&&bytesIn(cards)+extra>max)throw Error('設定した保存上限に達しました。データ管理で上限を確認してください。');
+}
+function storageSummary(){updateErase();
+  const bytes=bytesIn(cards);
+  const originals=cards.reduce((n,c)=>n+c.size,0);
+  const art=cards.reduce((n,c)=>n+(c.collector?.kind==='art_crop'?c.size:0),0);
+  const count=new Set(cards.map(c=>c.collector?.printingId||c.id)).size;
+  const metadata=new Blob([JSON.stringify([cards,albums]),saved('parts')]).size;
+  const lines=[count+'件 / '+cards.length+'画像','カード等 '+formatSize(originals-art)+'　イラスト '+formatSize(art),
+               'サムネイル '+formatSize(bytes-originals)+'　管理情報（概算） '+formatSize(metadata)];
+  if(albums.length) lines.push('アルバム別（複数所属は重複計上）');
+  albums.forEach(a=>lines.push(a.name+'　'+formatSize(bytesIn(filterCards(a.id)))));
+  text('breakdown',lines.join('\n'));
+  text('backupDate','最後にZIP保存を選択した日時　'+(saved('backup')||'記録なし'));
+  $('limit').value=saved('limit');
+  const max=Number(saved('limit'))*MiB;
+  function estimate(q={}){
+    const remaining=Math.max(0,Math.min(max?max-bytes:Infinity,q.quota?q.quota-(q.usage||0):Infinity));
+    const fraction=Math.max(max?bytes/max:0,q.quota?q.usage/q.quota:0);
+    const alert=fraction>=0.95?'容量不足に注意　':fraction>=0.8?'使用量が80%以上　':'';
+    text('spaceStatus',Number.isFinite(remaining)?alert+'保存可能な目安 '+formatSize(remaining)+(bytes?'（約'+Math.floor(remaining/(bytes/cards.length)).toLocaleString()+'枚）':''):'残容量は取得できません');
+  }
+  estimate();
+  if(navigator.storage?.estimate)navigator.storage.estimate().then(estimate).catch(()=>{});
+  text('persistStatus','永続保存の状態は不明です');
+  if(navigator.storage?.persisted)navigator.storage.persisted().then(ok=>text('persistStatus',ok?'永続保存は許可済みです':'永続保存は未許可です')).catch(()=>{});
+}
+async function manageThumbs(create){
+  if(busy||!cards.length)return toast('対象の画像がありません');
+  if(!create&&!confirm('一覧用のサムネイルを削除しますか？ 登録画像は残ります。'))return;
+  beginBusy();
+  try{
+    for(const [i,c] of cards.entries()){
+      let data=null;
+      if(create){
+        if(c.thumbSize) continue;
+        const im=await req('images','get',c.id);
+        data=await thumb(im.data,c.type);
+        if(!data)throw Error('サムネイル生成に失敗しました');
+        checkLimit(data.byteLength);
+      }
+      const updated={...c,thumbSize:data?data.byteLength:0};
+      await write(['thumbs','cards'],tx=>{
+        tx.objectStore('cards').put(updated);
+        if(data)tx.objectStore('thumbs').put({id:c.id,data});
+        else tx.objectStore('thumbs').delete(c.id);
+      });
+      cards[i]=updated;
+      text('thumbLog',(i+1)+' / '+cards.length);
+    }
+    text('thumbLog',create?'再生成しました':'削除しました');
+  }catch(e){text('thumbLog',error(e))}finally{endBusy();storage()}
+}
+function historyParts(){
+  try{return JSON.parse(saved('parts')||'[]')}catch(e){return []}
+}
+function showParts(){
+  const lines=historyParts().map(h=>{
+    const missing=[];
+    for(let i=1;i<=h.count;i++)if(!h.done.includes(i))missing.push(i);
+    return h.id+'　'+h.done.length+'/'+h.count+(missing.length?'　未取込 '+missing.slice(0,15).join(', ')+(missing.length>15?'…':''):'　完了');
+  });
+  text('missing',lines.reverse().join('\n'));
+}
+function imageMime(a){
+  const sig=String.fromCharCode(...a.slice(0,12));
+  if(sig.startsWith('\x89PNG\r\n\x1a\n'))return 'image/png';
+  if(sig.startsWith('\xff\xd8\xff'))return 'image/jpeg';
+  if(sig.startsWith('RIFF')&&sig.slice(8)==='WEBP')return 'image/webp';
+  return '';
+}
+async function sha256(a){
+  if(!globalThis.crypto?.subtle)throw Error('SHA-256にはHTTPS版を利用してください');
+  const digest=await crypto.subtle.digest('SHA-256',a);
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function parseExport(zip){
+  const m=JSON.parse(GalleryZIP.decode(zip['manifest.json']));
+  if(!['card-collector-export','mtg-collector-export'].includes(m.format)||m.version!==1||!Array.isArray(m.images)||
+     m.images.length>500||!Array.isArray(m.albums)||!Array.isArray(m.links)||!Array.isArray(m.printings)||
+     !Number.isInteger(m.part)||!Number.isInteger(m.parts)||m.part<1||m.part>m.parts||m.parts>10000||
+     typeof m.exportId!=='string'||!m.exportId||m.exportId.length>128||
+     !['full','delta','diff'].includes(m.mode||'full'))throw Error('Collector v1 の形式を確認してください');
+  const ids=new Set(),paths=new Set();
+  for(const item of m.images){
+    const a=zip[item.path];
+    if(!item.id||ids.has(item.id)||paths.has(item.path)||!a||a.length>40*MiB||
+       (item.size??item.bytes)!==a.length||!item.mime||imageMime(a)!==item.mime||
+       !/^[0-9a-f]{64}$/i.test(item.sha256))throw Error('画像の形式・ID・容量が不正です');
+    ids.add(item.id);paths.add(item.path);
+  }
+  return m;
+}
+async function importCollector(files){sampleOverride=null;
+  if(!beginBusy())return;
+  let added=0,merged=0,skipped=0;
+  const meter=$('zipMeter');
+  show('zipMeter',true);show('halt',true);
+  try{
+    for(const [i,file] of files.entries()){
+      if(cancelled)break;
+      text('zipReport','ZIP '+(i+1)+' / '+files.length+' を検査中');
+      if(file.size>150*MiB)throw Error('1パート150 MiBまでです');
+      const zip=GalleryZIP.read(await readFile(file));
+      const m=parseExport(zip);
+      const records=historyParts();
+      const profile=String(m.profileId||'');
+      let h=records.find(x=>x.id===m.exportId&&x.profile===profile);
+      if(!h){
+        h={id:m.exportId,profile,count:m.parts,done:[],digests:{},revision:m.revision??null,mode:m.mode||'full'};
+        records.push(h);
+      }
+      if(h.count!==m.parts||h.revision!==(m.revision??null)||h.mode!==(m.mode||'full'))throw Error('同一転送の版または分割数が異なります');
+      const digest=await sha256(zip['manifest.json']);
+      if(h.done.includes(m.part)){
+        if(h.digests[m.part]!==digest)throw Error('同じパート番号の内容が異なります');
+        skipped++;continue;
+      }
+      if(h.mode!=='full'&&m.baseRevision!=null&&!records.some(x=>x.profile===profile&&x.revision===m.baseRevision&&x.done.length===x.count))
+        throw Error('差分の基準版 '+m.baseRevision+' を先に取り込んでください');
+      const quota=await navigator.storage?.estimate?.().catch(()=>null);
+      const free=quota?.quota?quota.quota-quota.usage:Infinity;
+      const required=m.images.reduce((sum,item)=>sum+zip[item.path].length,0);
+      const max=Number(saved('limit'))*MiB;
+      if((required>free*.8||max&&bytesIn(cards)+required>max*.8)&&
+        !confirm('空き容量が少なくなっています。重複を含む画像容量は '+formatSize(required)+' です。続けますか？')){cancelled=true;break}
+      meter.max=Math.max(1,m.images.length);meter.value=0;
+      for(const item of m.images){
+        if(cancelled)break;
+        if(await sha256(zip[item.path])!==item.sha256.toLowerCase())throw Error('SHA-256 が一致しません');
+      }
+      for(const item of m.images){
+        if(cancelled)break;
+        const linked=m.links.filter(l=>l.imageId===item.id);
+        const printingId=item.printingId||linked.find(l=>l.printingId)?.printingId;
+        const print=m.printings.find(p=>printingId&&(p.id===printingId||p.scryfallId===printingId))||{};
+        const albumRefs=new Set([...(item.albumIds||[]),...linked.flatMap(l=>l.albumIds||[l.albumId])].filter(Boolean));
+        const ids=[];
+        for(const a of m.albums){
+          if(albumRefs.has(a.id)||a.imageIds?.includes(item.id)){
+            const album=await makeAlbum(a.name);
+            if(album)ids.push(album.id);
+          }
+        }
+        const attr={...print,printingId:printingId||print.id,imageId:item.id,kind:item.kind||item.type,face:item.face,source:item.source,profile,revision:m.revision};
+        const meta={name:String(print.nameJa||print.name||item.name||item.path.split('/').pop()),type:item.mime,collector:attr};
+        const buf=zip[item.path].slice().buffer;
+        const existing=await findDuplicate(buf,fingerprint(buf));
+        if(existing){
+          const updated={...existing,albums:union(existing.albums,ids),collector:attr};
+          await put('cards',updated);
+          cards[cards.indexOf(existing)]=updated;merged++;
+        }else{
+          if(buf.byteLength>free)throw Error('ブラウザの空き容量が不足しています');
+          await addImage(buf,meta,ids);added++;
+        }
+        meter.value++;
+        text('zipReport','ZIP '+(i+1)+' / '+files.length+'　'+meter.value+' / '+m.images.length+'枚');
+      }
+      if(cancelled)break;
+      h.done.push(m.part);h.digests[m.part]=digest;
+      localStorage.setItem('mtg.parts',JSON.stringify(records));showParts();
+    }
+    text('zipReport',(cancelled?'中断。再開には同じZIPを選択してください。':'取込完了')+'　追加 '+added+'枚・統合 '+merged+'枚・処理済み '+skipped+'パート');
+  }catch(e){text('zipReport','取込停止　'+(e.name==='QuotaExceededError'?'保存容量が不足しています':error(e))+'（追加済み '+added+'枚）')}
+  finally{endBusy();show('zipMeter',false);show('halt',false);await sync()}
+}
+function collectionList(){var q=$('search').value.toLowerCase();return sorted(filterCards($('filter').value).filter(function(c){return (c.name+cardDetails(c)).toLowerCase().indexOf(q)>=0;}),$('sort').value);}
+function renderCollection(){release(gridURLs);var version=++renderVersion,list=collectionList(),pages=Math.max(1,Math.ceil(list.length/PAGE));page=Math.min(page,pages-1);text('resultCount',list.length+'枚');text('pageLabel',(page+1)+' / '+pages);$('prevPage').disabled=page===0;$('nextPage').disabled=page>=pages-1;show('bulk',multi);text('selectMode',multi?'選択を終了':'複数選択');text('selectedCount',Object.keys(selected).length+'枚選択');renderGrid($('cards'),list.slice(page*PAGE,(page+1)*PAGE),version);}
+function toggleSelect(id){if(selected[id])delete selected[id];else selected[id]=true;renderCollection();}
+function toggleFav(id){var c=getCard(id);if(!c)return Promise.resolve();var copy=Object.assign({},c,{fav:!c.fav});return put('cards',copy).then(sync).then(function(){if(detailId===id)text('detailFav',copy.fav?'★ お気に入り解除':'☆ お気に入り');if(session)updateViewerInfo();}).catch(function(e){toast(error(e));});}
+function makeAlbum(name){name=String(name||'').trim().slice(0,80);if(!name)return Promise.resolve(null);var found=albums.filter(function(a){return a.name===name;})[0];if(found)return Promise.resolve(found);var a={id:uid(),name:name,created:Date.now()};return put('albums',a).then(function(){albums.push(a);return a;});}
+function renderAlbums(){var n=$('albumList');clear(n);if(!albums.length)n.appendChild(el('div','アルバムはまだありません','empty'));albums.forEach(function(a){var r=el('div',undefined,'album-row'),info=el('div');info.appendChild(el('strong',a.name));info.appendChild(el('div',filterCards(a.id).length+'枚','small muted'));r.appendChild(info);[['鑑賞',function(){start(a.id,settings);}],['名称変更',function(){var name=prompt('新しいアルバム名',a.name);if(name===null)return;name=name.trim().slice(0,80);if(!name||albums.some(function(x){return x.id!==a.id&&x.name===name;})){toast('名前が空か重複しています');return;}put('albums',Object.assign({},a,{name:name})).then(sync).catch(function(e){toast(error(e));});}],['削除',function(){if(!confirm('アルバム「'+a.name+'」を削除しますか？画像は残ります。'))return;write(['albums','cards'],function(tx){tx.objectStore('albums').delete(a.id);cards.forEach(function(c){if(c.albums.indexOf(a.id)>=0)tx.objectStore('cards').put(Object.assign({},c,{albums:c.albums.filter(function(x){return x!==a.id;})}));});}).then(sync).catch(function(e){toast(error(e));});}]].forEach(function(x){var b=el('button',x[0]);b.addEventListener('click',x[1]);r.appendChild(b);});n.appendChild(r);});}
+function openDetail(id){var c=getCard(id);if(!c)return;closeDetail();detailId=id;text('detailTitle',c.name);text('detailMeta',formatSize(c.size)+'・'+new Date(c.created).toLocaleDateString()+cardDetails(c));text('detailFav',c.fav?'★ お気に入り解除':'☆ お気に入り');var n=$('detailAlbums');clear(n);n.appendChild(el('strong','所属アルバム'));albums.forEach(function(a){var l=el('label',undefined,'check'),i=el('input');i.type='checkbox';i.value=a.id;i.checked=c.albums.indexOf(a.id)>=0;l.appendChild(i);l.appendChild(document.createTextNode(a.name));n.appendChild(l);});show('detail',true);req('images','get',id).then(function(im){if(detailId!==id||!im)return;detailURL=asURL(im.data,c.type);$('detailImage').src=detailURL;}).catch(function(e){toast(error(e));});}
+function closeDetail(){$('detailImage').classList.remove('large');text('zoom','拡大表示');detailId=null;show('detail',false);$('detailImage').removeAttribute('src');if(detailURL){URL.revokeObjectURL(detailURL);detailURL=null;}}
+function beginBusy(){if(busy){toast('別の処理を実行中です');return false;}busy=true;cancelled=false;return true;}
+function endBusy(){busy=false;}
+function guessType(f){var t=f.type||'';if(/^image\/(jpeg|png|webp|gif|bmp|avif|heic|heif)$/i.test(t))return t;var ext=f.name.split('.').pop().toLowerCase();return ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',bmp:'image/bmp',avif:'image/avif',heic:'image/heic',heif:'image/heif'})[ext]||'';}
+function thumb(buf,type){return new Promise(function(resolve,reject){var u=asURL(buf,type),img=new Image();img.onload=function(){try{var w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)throw Error('画像サイズが不正');var s=Math.min(1,240/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*s));cv.height=Math.max(1,Math.round(h*s));var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);if(cv.toBlob)cv.toBlob(function(b){if(b)readFile(b).then(resolve,reject);else resolve(null);},'image/jpeg',.82);else resolve(null);}catch(e){URL.revokeObjectURL(u);reject(e);}};img.onerror=function(){URL.revokeObjectURL(u);reject(Error('この端末では画像を表示できません'));};img.src=u;});}
+function fingerprint(buf){var a=new Uint8Array(buf);return a.length+'-'+GalleryZIP.crc(a).toString(16);}
+function sameBytes(a,b){if(a.byteLength!==b.byteLength)return false;var x=new Uint8Array(a),y=new Uint8Array(b);for(var i=0;i<x.length;i++)if(x[i]!==y[i])return false;return true;}
+function findDuplicate(buf,key){var candidates=cards.filter(function(c){return c.hash===key;});function check(i){if(i>=candidates.length)return Promise.resolve(null);return req('images','get',candidates[i].id).then(function(im){return im&&sameBytes(buf,im.data)?candidates[i]:check(i+1);});}return check(0);}
+function union(a,b){return a.concat(b.filter(function(x){return a.indexOf(x)<0;}));}
+function mergeCard(c,ids,fav){var upd=Object.assign({},c,{albums:union(c.albums,ids),fav:!!(c.fav||fav)});return put('cards',upd).then(function(){cards[cards.indexOf(c)]=upd;});}
+function addImage(buf,meta,ids){var key=fingerprint(buf);return findDuplicate(buf,key).then(function(existing){if(existing)return mergeCard(existing,ids,meta.fav).then(function(){return 'duplicate';});return thumb(buf,meta.type).then(function(t){checkLimit(buf.byteLength+(t?t.byteLength:0));var c={id:uid(),name:meta.name.slice(0,250),type:meta.type,size:buf.byteLength,created:meta.created||Date.now(),albums:ids,fav:!!meta.fav,hash:key,thumbSize:t?t.byteLength:0};if(meta.collector)c.collector=meta.collector;return saveCard(c,{id:c.id,data:buf,thumb:t}).then(function(){cards.push(c);return 'added';});});});}
+function importFiles(files,folder){sampleOverride=null;if(!files.length||!beginBusy())return;var report={added:0,duplicate:0,failed:0},failures=[],i=0,base=$('importAlbum').value,newName=$('newImportAlbum').value,auto=folder&&$('folderAlbums').checked;show('importProgress',true);show('cancelImport',true);$('importProgress').max=files.length;$('importProgress').value=0;text('importReport','登録を開始します…');function step(){if(cancelled||i>=files.length)return Promise.resolve();var f=files[i++],t=guessType(f),path=f.webkitRelativePath||'',parts=path.split('/'),name=auto&&parts.length>1?parts.slice(0,-1).join(' / '):'';return Promise.resolve().then(function(){if(!t)throw Error('画像形式対象外');if(f.size>40*1024*1024)throw Error('40 MBを超える画像は対象外');return makeAlbum(name);}).then(function(a){var ids=base!=='none'?[base]:[];if(a)ids=union(ids,[a.id]);return readFile(f).then(function(buf){return addImage(buf,{name:f.name,type:t},ids);});}).then(function(r){report[r]++;}).catch(function(e){report.failed++;if(failures.length<8)failures.push(f.name+': '+error(e));}).then(function(){$('importProgress').value=i;text('importReport',i+' / '+files.length+' 件処理中');return new Promise(function(resolve){setTimeout(resolve,0);});}).then(step);}
+makeAlbum(newName).then(function(a){if(a)base=a.id;return step();}).then(function(){text('importReport',(cancelled?'中断しました。':'登録完了')+'\n新規 '+report.added+'枚 ／ 重複 '+report.duplicate+'枚 ／ 失敗 '+report.failed+'件'+(failures.length?'\n'+failures.join('\n'):''));$('newImportAlbum').value='';return sync();}).catch(function(e){text('importReport',error(e));}).then(function(){endBusy();show('cancelImport',false);});}
+function fillSettings(){['interval','order','layout','background','hideAfter'].forEach(function(k){$(k).value=String(settings[k]);});['fade','wake'].forEach(function(k){$(k).checked=settings[k];});text('wakeHint',navigator.wakeLock?'対応ブラウザです。端末の状態により解除される場合があります。':'このブラウザでは利用できません。OSの自動ロック設定を変更してください。');}
+function saveSettings(){var s={};['interval','order','layout','background','hideAfter'].forEach(function(k){s[k]=$(k).value;});['fade','wake'].forEach(function(k){s[k]=$(k).checked;});settings=validated(s);persistSettings();refresh();toast('設定を保存しました');}
+function viewOne(card, list, demo=false) {
+  if(!card || !list.length)return;
+  start('all',{...settings,layout:1},null,card,demo,list);
+}
+function hideControls(){
+  clearTimeout(hideTimer);
+  for(const id of ['viewerTop','viewerBottom'])$(id).classList.add('invisible');
+}
+function nativeScreen() {return document.fullscreenElement||document.webkitFullscreenElement}
+function fullscreenState() {
+  const v=$('viewer');
+  const can=(v.requestFullscreen&&document.fullscreenEnabled!==false)||
+    (v.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false);
+  show('fullScreen',!!can&&!nativeScreen()&&!matchMedia('(display-mode: fullscreen)').matches);
+}
+function enterFullscreen(manual=false) {
+  const v=$('viewer');
+  function fallback(){
+    if(!session)return;
+    fullscreenState();
+    if(manual){text('viewerNote','ブラウザの表示領域いっぱいに表示しています。');showControls()}
+  }
+  fullscreenState();
+  if(nativeScreen()||$('fullScreen').hidden)return;
+  try {
+    const result=v.requestFullscreen?(manual?v.requestFullscreen():v.requestFullscreen({navigationUI:'hide'})):v.webkitRequestFullscreen();
+    if(result)result.then(fullscreenState).catch(fallback);
+  }catch(e){fallback()}
+}
+function sizeSlide() {
+  if(!session)return;
+  const slot=$('stage').querySelector('.slide-slot');
+  if(!slot)return;
+  const img=slot.querySelector('img');
+  if(!img?.naturalWidth)return;
+  const fill=session.fill&&session.settings.layout===1;
+  slot.classList.toggle('fit-edge',fill);
+  if(!fill){img.style.width='';img.style.height='';return}
+  const k=Math.max(slot.clientWidth/img.naturalWidth,slot.clientHeight/img.naturalHeight);
+  img.style.width=Math.ceil(k*img.naturalWidth)+'px';
+  img.style.height=Math.ceil(k*img.naturalHeight)+'px';
+  slot.scrollLeft=(slot.scrollWidth-slot.clientWidth)/2;
+  slot.scrollTop=(slot.scrollHeight-slot.clientHeight)/2;
+}
+function setupViewer(){
+  on('fullScreen','click',()=>{hideControls();enterFullscreen(true)});
+  on('fit','click',()=>{
+    if(!session)return;
+    session.fill=!session.fill;
+    localSet('mtg.fill',session.fill?'1':'0');
+    text('fit',session.fill?'カード全体':'画面を埋める');
+    sizeSlide();hideControls();
+  });
+  on('cardInfo','click',()=>{
+    if(!session||session.temp)return;
+    const card=slideEntries()[0];
+    stopViewer();openDetail(card.id);
+  });
+  on('stage','click',()=>{
+    if(!session||Date.now()<ignoreClick)return;
+    if($('viewerTop').classList.contains('invisible'))showControls();
+    else hideControls();
+  });
+  window.addEventListener('resize',sizeSlide);
+  for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{
+    if(session){fullscreenState();requestAnimationFrame(sizeSlide)}
+  });
+  let touch=null,ignoreClick=0;
+  on('stage','touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  on('stage','touchcancel',()=>{touch=null});
+  on('stage','touchend',e=>{
+    if(!touch||!session)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)+Math.abs(dy)>18)ignoreClick=Date.now()+400;
+    const slot=e.target.closest('.slide-slot');
+    if(session.fill&&slot&&slot.scrollWidth>slot.clientWidth+1)return;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4){moveSlide(dx<0?1:-1);hideControls()}
+  },{passive:true});
+}
+
+function start(f,s,temp,first,isDemo,manualList){if(busy)return;var a=manualList?manualList:isDemo?samples:temp?temp.map(function(x,i){return{id:'tmp-'+i,name:x.name,type:guessType(x),created:i,file:x};}).filter(function(x){return x.type;}):filterCards(f);if(!a.length){toast('鑑賞できる画像がありません');return;}if(session)stopViewer();s=validated(s);var sequence=manualList?a.slice():sorted(a,s.order);if(first){var pos=sequence.findIndex(x=>x.id===first.id);if(pos>0&&!manualList) sequence=sequence.slice(pos).concat(sequence.slice(0,pos));}session={list:sequence,pos:manualList?Math.max(0,pos||0):0,settings:s,filter:f,temp:!!temp||isDemo,paused:!!manualList,manual:!!manualList,fill:s.layout===1&&saved("fill")==="1",advance:0,history:[],future:[],prefetch:{},pending:false};if(!temp&&!isDemo&&!manualList){lastFilter=f;lastSettings=Object.assign({},s);localSet('mtg.lastFilter',f);localSet('mtg.lastSettings',JSON.stringify(s));}$('viewer').className='viewer '+s.background;$('stage').className='stage layout-'+s.layout+(s.fade?' fade':'');show('viewer',true);document.body.style.overflow='hidden';$('viewer').focus({preventScroll:true});
+hideControls();enterFullscreen();
+show('fit',s.layout===1);
+text('fit',session.fill?'カード全体':'画面を埋める');
+show('cardInfo',!temp&&!isDemo);
+text('togglePlay',manualList?'再生':'一時停止');show('favSlide',!temp&&!isDemo);text('viewerLabel',isDemo?'サンプルカード':temp?'一時鑑賞':f==='all'?'全カード':f==='fav'?'お気に入り':f==='none'?'未分類':(getAlbum(f)||{}).name||'アルバム');if(!settings.hideAfter)showControls();renderSlide();acquireWake();}
+function slideEntries(){return session?session.list.slice(session.pos,session.pos+session.settings.layout):[];}
+function updateViewerInfo(){if(!session)return;var a=slideEntries(),c=a[0];text('viewerInfo',(session.pos+1)+(a.length>1?'–'+(session.pos+a.length):'')+' / '+session.list.length+'　'+(c?c.name:''));var stored=c&&!session.temp?getCard(c.id):null;text('favSlide',stored&&stored.fav?'★':'☆');$('favSlide').disabled=!stored;}
+function getSlideData(c){if(c.url)return Promise.resolve({url:c.url});if(c.file)return Promise.resolve({file:c.file});return req('images','get',c.id);}
+function preload(){if(!session)return;var s=session,up=s.list.slice(s.pos+s.settings.layout,s.pos+2*s.settings.layout);if(!up.length)up=s.list.slice(0,s.settings.layout);var p={};up.forEach(function(c){p[c.id]=getSlideData(c).catch(function(){return null;});});s.prefetch=p;}
+function schedule(){clearTimeout(slideTimer);if(session&&!session.paused&&!session.pending)slideTimer=setTimeout(function(){moveSlide(1);},session.settings.interval*1000);}
+function renderSlide(){if(!session)return;var s=session,v=++renderSlideVersion,a=slideEntries(),old=s.prefetch;s.pending=true;clearTimeout(slideTimer);updateViewerInfo();var stage=$('stage');Promise.all(a.map(function(c){return Promise.resolve(old[c.id]||getSlideData(c)).then(function(im){if(!im)throw Error('画像なし');return {c:c,im:im};}).catch(function(){return {c:c,im:null};});})).then(function(items){if(session!==s||v!==renderSlideVersion)return;release(slideURLs);clear(stage);items.forEach(function(x){var slot=el('div',undefined,'slide-slot');if(x.im){var img=el('img');img.alt=x.c.name;var u=x.im.url||(x.im.file?URL.createObjectURL(x.im.file):asURL(x.im.data,x.c.type));if(!x.im.url)slideURLs.push(u);img.draggable=false;img.onload=()=>{if(session===s&&v===renderSlideVersion)sizeSlide()};img.src=u;img.onerror=function(){clear(slot);slot.appendChild(el('span','画像を表示できません'));};slot.appendChild(img);}else slot.appendChild(el('span','画像を読み込めません'));stage.appendChild(slot);});s.pending=false;preload();schedule();}).catch(function(e){if(session===s){s.pending=false;text('viewerNote',error(e));schedule();}});}
+function snapshot(s){return {list:s.list,pos:s.pos};}
+function moveSlide(dir){if(!session)return;var s=session,step=s.settings.layout;if(dir<0){if(s.history.length){s.future.push(snapshot(s));var prev=s.history.pop();s.list=prev.list;s.pos=prev.pos;}else s.pos=s.pos?Math.max(0,s.pos-step):Math.floor((s.list.length-1)/step)*step;}else{ s.history.push(snapshot(s));if(s.history.length>100)s.history.shift();if(s.future.length){var next=s.future.pop();s.list=next.list;s.pos=next.pos;}else if(s.pos+step>=s.list.length){var last=s.list[s.list.length-1];if(!s.manual)s.list=sorted(s.list,s.settings.order);if(!s.manual&&s.settings.order==='random'&&s.list.length>1&&s.list[0].id===last.id){var t=s.list[0];s.list[0]=s.list[1];s.list[1]=t;}s.pos=0;}else s.pos+=step;}renderSlide();}
+function showControls(){if(!session)return;['viewerTop','viewerBottom'].forEach(function(id){$(id).classList.remove('invisible');});clearTimeout(hideTimer);if(session.settings.hideAfter)hideTimer=setTimeout(function(){['viewerTop','viewerBottom'].forEach(function(id){$(id).classList.add('invisible');});},session.settings.hideAfter*1000);}
+function acquireWake(){if(!session)return;var s=session;if(!s.settings.wake){text('viewerNote','');return;}if(!navigator.wakeLock){text('viewerNote','消灯防止はOSの自動ロック設定で対応してください。');return;}if(document.visibilityState!=='visible'||wakeLock)return;navigator.wakeLock.request('screen').then(function(lock){if(session!==s){lock.release();return;}wakeLock=lock;text('viewerNote','画面消灯抑止中');lock.addEventListener('release',function(){if(wakeLock===lock)wakeLock=null;});}).catch(function(){text('viewerNote','画面消灯抑止を利用できません。');});}
+function stopViewer(){if(!session)return;const fs=nativeScreen()===$('viewer');session=null;renderSlideVersion++;clearTimeout(slideTimer);clearTimeout(hideTimer);release(slideURLs);clear($('stage'));if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null;}if(fs&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});else if(fs&&document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();show('viewer',false);document.body.style.overflow='';refresh();}
+function storage(){storageSummary();var bytes=cards.reduce(function(n,c){return n+c.size+(c.thumbSize||0);},0);text('storageInfo','登録 '+cards.length+'枚 ／ 画像・サムネイル '+formatSize(bytes)+' ／ アルバム '+albums.length+'個');if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(x){text('quotaInfo','ブラウザ推定使用量 '+formatSize(x.usage||0)+' / 上限 '+formatSize(x.quota||0)+'（保証値ではありません）');}).catch(function(){text('quotaInfo','保存領域の見積もりは利用できません。');});else text('quotaInfo','保存領域の見積もりは利用できません。');$('persist').disabled=!(navigator.storage&&navigator.storage.persist);}
+function clearBackup(){backupPlan=null;clear($('backupParts'));clear($('downloadReady'));if(downloadURL){URL.revokeObjectURL(downloadURL);downloadURL=null;}}
+function makePlan(){if(busy)return;clearBackup();var max=Number($('batchSize').value)*1048576,parts=[],part=[],size=0;cards.forEach(function(c){if(part.length&&(size+c.size>max||part.length>=500)){parts.push({cards:part,size:size});part=[];size=0;}part.push(c);size+=c.size;});if(part.length||!parts.length)parts.push({cards:part,size:size});backupPlan={id:uid(),created:new Date().toISOString(),albums:albums.slice(),settings:Object.assign({},settings),lastFilter:lastFilter,lastSettings:lastSettings,parts:parts};var n=$('backupParts');n.appendChild(el('p',parts.length+'ファイルに分割します。準備後に各ファイルを保存してください。','hint'));parts.forEach(function(p,i){var b=el('button','ZIP '+(i+1)+' / '+parts.length+' を生成（'+p.cards.length+'枚・'+formatSize(p.size)+'）');b.className='full';b.addEventListener('click',function(){exportPart(i);});n.appendChild(b);});}
+function exportPart(i){if(!backupPlan||!beginBusy())return;var plan=backupPlan,p=plan.parts[i],w=GalleryZIP.writer(),n=0,m={format:'card-gallery-backup',version:1,backupId:plan.id,created:plan.created,part:i+1,parts:plan.parts.length,albums:plan.albums,settings:plan.settings,lastFilter:plan.lastFilter,lastSettings:plan.lastSettings,cards:[]};clear($('downloadReady'));if(downloadURL){URL.revokeObjectURL(downloadURL);downloadURL=null;}show('backupProgress',true);$('backupProgress').max=Math.max(1,p.cards.length);$('backupProgress').value=0;function step(){if(n>=p.cards.length)return Promise.resolve();var c=p.cards[n++];return req('images','get',c.id).then(function(im){if(!im)throw Error('画像が見つかりません。バックアップを再準備してください。');var ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/bmp':'bmp','image/avif':'avif','image/heic':'heic','image/heif':'heif'})[c.type]||'bin';var path='images/'+n+'.'+ext;w.add(path,im.data);m.cards.push({name:c.name,type:c.type,size:c.size,created:c.created,albums:c.albums,fav:c.fav,collector:c.collector,path:path});$('backupProgress').value=n;return new Promise(function(r){setTimeout(r,0);});}).then(step);}step().then(function(){w.add('manifest.json',GalleryZIP.utf(JSON.stringify(m)));var blob=w.finish();downloadURL=URL.createObjectURL(blob);var a=el('a','↓ ZIPを保存（'+formatSize(blob.size)+'）','download');a.href=downloadURL;a.download='Card-Gallery-'+plan.created.slice(0,10)+'-'+plan.id.slice(-8)+'-part'+(i+1)+'of'+plan.parts.length+'.zip';a.addEventListener('click',()=>{localSet('mtg.backup',new Date().toLocaleString()+' ('+(i+1)+'/'+plan.parts.length+')');storageSummary()});$('downloadReady').appendChild(a);$('downloadReady').appendChild(el('p','保存先を確認してから次のZIPを生成してください。','hint'));if(navigator.share&&navigator.canShare&&typeof File==='function'){try{var f=new File([blob],a.download,{type:'application/zip'});if(navigator.canShare({files:[f]})){var b=el('button','共有メニューで保存');b.className='full';b.addEventListener('click',function(){navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')toast(error(e));});});$('downloadReady').appendChild(b);}}catch(_){}}}).catch(function(e){$('downloadReady').appendChild(el('p',error(e),'report'));}).then(function(){endBusy();show('backupProgress',false);});}
+function restoreFiles(files){if(!files.length||!beginBusy())return;var totals={added:0,duplicate:0,failed:0},logs=[],i=0;function one(){if(i>=files.length)return Promise.resolve();var f=files[i++];text('restoreReport',i+' / '+files.length+' ZIP復元中…');return Promise.resolve().then(function(){if(f.size>150*1048576)throw Error('150 MB超のZIPは対象外です。小分けバックアップを使用してください。');return readFile(f);}).then(function(buf){var z=GalleryZIP.read(buf),m=JSON.parse(GalleryZIP.decode(z['manifest.json']));if(!['card-gallery-backup','mtg-gallery-backup'].includes(m.format)||m.version!==1||!Array.isArray(m.cards)||!Array.isArray(m.albums)||m.cards.length>500||m.albums.length>10000)throw Error('未対応のバックアップ形式');var map=Object.create(null),chain=Promise.resolve();m.albums.forEach(function(a){chain=chain.then(function(){if(!a||typeof a.id!=='string'||typeof a.name!=='string')throw Error('アルバム情報が不正');return makeAlbum(a.name).then(function(x){if(x)map[a.id]=x.id;});});});var j=0;return chain.then(function step(){if(j>=m.cards.length)return;var c=m.cards[j++];return Promise.resolve().then(function(){if(!c||typeof c.name!=='string'||typeof c.path!=='string'||!Array.isArray(c.albums)||!z[c.path]||!guessType({type:c.type,name:c.name}))throw Error('画像情報が不正');var a=z[c.path];if(a.byteLength!==c.size||a.byteLength>40*1048576)throw Error('画像サイズ不正');var data=a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);return addImage(data,{name:c.name,type:guessType({type:c.type,name:c.name}),created:typeof c.created==='number'?c.created:Date.now(),fav:c.fav===true,collector:c.collector},c.albums.map(function(id){return map[id];}).filter(Boolean));}).then(function(r){totals[r]++;}).catch(function(e){totals.failed++;if(logs.length<10)logs.push((c&&c.name||'画像')+': '+error(e));}).then(function(){text('restoreReport','ZIP '+i+' / '+files.length+'：'+j+' / '+m.cards.length+' 枚処理中');return new Promise(function(r){setTimeout(r,0);});}).then(step);}).then(function(){if($('restoreSettings').checked){settings=validated(m.settings);persistSettings();lastFilter=['all','fav','none'].indexOf(m.lastFilter)>=0?m.lastFilter:map[m.lastFilter]||'all';lastSettings=m.lastSettings?validated(m.lastSettings):null;localSet('mtg.lastFilter',lastFilter);localSet('mtg.lastSettings',JSON.stringify(lastSettings));}logs.push(f.name+'：第'+m.part+'/'+m.parts+'分割を処理');});}).catch(function(e){totals.failed++;logs.push(f.name+': '+error(e));}).then(one);}one().then(function(){text('restoreReport','復元完了：新規 '+totals.added+'枚 ／ 重複 '+totals.duplicate+'枚 ／ 失敗 '+totals.failed+'件\n'+logs.join('\n'));clearBackup();return sync();}).catch(function(e){text('restoreReport',error(e));}).then(endBusy);}
+function setup(){Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});on('start','click',startHome);on('resume','click',function(){if(['all','fav','none'].indexOf(lastFilter)<0&&!getAlbum(lastFilter))lastFilter='all';start(lastFilter,lastSettings||settings);});['search','filter','sort'].forEach(function(id){on(id,id==='search'?'input':'change',function(){page=0;renderCollection();});});on('prevPage','click',function(){page--;renderCollection();});on('nextPage','click',function(){page++;renderCollection();});on('selectMode','click',function(){multi=!multi;selected={};renderCollection();});on('selectPage','click',function(){collectionList().slice(page*PAGE,(page+1)*PAGE).forEach(function(c){selected[c.id]=true;});renderCollection();});['bulkAdd','bulkMove'].forEach(function(id){on(id,'click',function(){var ids=Object.keys(selected),a=$('bulkAlbum').value;if(!ids.length){toast('カードを選択してください');return;}if(a==='none'&&id==='bulkAdd'){toast('追加先アルバムを選択してください');return;}if(id==='bulkMove'&&!confirm('選択カードの既存アルバム所属を置き換えますか？'))return;write(['cards'],function(tx){ids.forEach(function(k){var c=getCard(k);if(c)tx.objectStore('cards').put(Object.assign({},c,{albums:id==='bulkMove'?(a==='none'?[]:[a]):union(c.albums,[a])}));});}).then(function(){selected={};return sync();}).catch(function(e){toast(error(e));});});});on('bulkDelete','click',function(){var ids=Object.keys(selected);if(!ids.length||!confirm(ids.length+'枚をアプリから削除しますか？元画像は残ります。'))return;removeCards(ids).then(function(){selected={};return sync();}).catch(function(e){toast(error(e));});});on('closeDetail','click',closeDetail);on('detailFav','click',function(){toggleFav(detailId);});on('detailDelete','click',function(){if(detailId&&confirm('登録画像を削除しますか？元画像は残ります。'))removeCards([detailId]).then(function(){closeDetail();return sync();}).catch(function(e){toast(error(e));});});on('saveDetailAlbums','click',function(){var c=getCard(detailId);if(!c)return;var ids=Array.prototype.map.call($('detailAlbums').querySelectorAll('input:checked'),function(x){return x.value;});put('cards',Object.assign({},c,{albums:ids})).then(sync).then(function(){closeDetail();toast('所属を保存しました');}).catch(function(e){toast(error(e));});});on('createAlbum','click',function(){makeAlbum($('newAlbum').value).then(function(a){if(!a){toast('アルバム名を入力してください');return;}$('newAlbum').value='';return sync();}).catch(function(e){toast(error(e));});});[['imageFiles',false],['folderFiles',true]].forEach(function(x){on(x[0],'change',function(){var fs=Array.prototype.slice.call(this.files);this.value='';importFiles(fs,x[1]);});});on('tempFiles','change',function(){var fs=Array.prototype.slice.call(this.files);this.value='';if(fs.length)start('all',settings,fs);});on('cancelImport','click',function(){cancelled=true;});var supports='webkitdirectory' in $('folderFiles');show('folderButton',supports);text('folderHint',supports?'フォルダ選択はOS・ファイル提供元によって制約があります。選択できない場合は画像を複数選択してください。':'このブラウザはフォルダ選択非対応です。複数画像選択を使用してください。');on('saveSettings','click',saveSettings);on('exitViewer','click',stopViewer);on('prevSlide','click',function(){moveSlide(-1);showControls();});on('nextSlide','click',function(){moveSlide(1);showControls();});on('togglePlay','click',function(){if(!session)return;session.paused=!session.paused;text('togglePlay',session.paused?'再開':'一時停止');schedule();if(!session.paused&&session.settings.hideAfter)hideControls();else showControls();});on('favSlide','click',function(){var a=slideEntries();if(a.length&&!session.temp)toggleFav(a[0].id);showControls();});setupViewer();document.addEventListener('visibilitychange',function(){if(session&&document.visibilityState==='visible'){acquireWake();sizeSlide();schedule();}});document.addEventListener('keydown',function(e){if(!session)return;if(e.key==='Escape')stopViewer();if(e.key===' '&&e.target===$('viewer')){e.preventDefault();showControls();}if(e.key==='ArrowRight')moveSlide(1);if(e.key==='ArrowLeft')moveSlide(-1);});on('persist','click',function(){navigator.storage.persist().then(function(b){toast(b?'永続ストレージが許可されました':'許可されませんでした。バックアップを継続してください。');}).catch(function(e){toast(error(e));});});on('planBackup','click',makePlan);on('restoreFiles','change',function(){var fs=Array.prototype.slice.call(this.files);this.value='';restoreFiles(fs);});setupErase();}
+let eraseMode=null,eraseRunning=false,dbReady=false;
+function eraseStats(){
+ return '登録画像 '+cards.length.toLocaleString()+'枚　アルバム '+albums.length.toLocaleString()+'件\n画像とサムネイル '+formatSize(bytesIn(cards));
+}
+function updateErase(){
+ text('eraseStats',eraseStats());
+ $('eraseImages').disabled=!dbReady||!(cards.length||albums.length||saved('parts')||saved('lastFilter')||saved('lastSettings'));
+ $('reset').disabled=!dbReady;
+}
+function eraseKeys(full){
+ return ['parts','lastFilter','lastSettings'].concat(full?['settings','limit','backup','fill']:[]).map(k=>'mtg.'+k);
+}
+function resetInput(){
+ $('eraseInput').value='';$('eraseConfirm').disabled=true;eraseMode=null;
+}
+function beginErase(full){
+ if(busy||!dbReady||eraseRunning)return;
+ const dialog=$('eraseDialog');
+ if(!dialog.showModal)return toast('このブラウザでは確認画面を開けません。');
+ resetInput();
+ show('eraseResult',false);show('eraseStatus',false);
+ const word=full?'初期化':'削除';
+ let keys=eraseKeys(full);
+ try{eraseMode={full,word,keys,before:keys.map(k=>localStorage.getItem(k))}}
+ catch(e){return toast('設定の保存領域を確認できないため中止しました。')}
+ text('eraseTitle',full?'保存データの完全初期化':'登録画像の一括削除');
+ text('eraseCount',eraseStats());
+ text('eraseWhat','登録画像、サムネイル、アルバム、お気に入り、取込履歴、前回の再生記録を削除します。'+(full?'鑑賞設定、保存上限、バックアップ日時も消去します。':'鑑賞設定と保存上限は残します。'));
+ text('eraseLabel','続けるには「'+word+'」と入力してください');
+ text('eraseConfirm',word+'する');
+ dialog.showModal();dialog.scrollTop=0;
+}
+function clearVerified(op){
+ const stores=['cards','albums','images','thumbs'];
+ const expected=[cards,albums].map(list=>new Map(list.map(x=>[x.id,JSON.stringify(x)])));
+ let changed=false;
+ return write(stores,tx=>{
+  let remaining=2;
+  for(const [i,name] of stores.slice(0,2).entries()){
+   const req=tx.objectStore(name).getAll();
+   req.onsuccess=()=>{
+    try{
+     const m=expected[i];
+     if(req.result.length!==m.size||req.result.some(x=>m.get(x.id)!==JSON.stringify(x))){
+      changed=true;tx.abort();return;
+     }
+     if(--remaining)return;
+     if(op.keys.some((k,j)=>localStorage.getItem(k)!==op.before[j])){
+      changed=true;tx.abort();return;
+     }
+     for(const key of stores)tx.objectStore(key).clear();
+    }catch(e){tx.abort()}
+   }
+  }
+ }).catch(e=>{throw changed?Error('保存内容が変わりました。ページを開き直して確認してください。'):e});
+}
+function cleanDisplay(full){
+ clearBackup();closeDetail();release(gridURLs);renderVersion++;coverVersion++;
+ cards=[];albums=[];selected={};multi=false;page=0;focusIndex=0;focusList=[];sampleOverride=null;
+ lastFilter='all';lastSettings=null;
+ if(full)settings=Object.assign({},defaults);
+ for(const key of ['importReport','restoreReport','zipReport','thumbLog','missing','detailTitle','detailMeta','detailAlbums','cards','recent','homeAlbums','albumList','viewerInfo','viewerNote','viewerLabel','resultCount','pageLabel'])clear($(key));
+ for(const key of ['search','newAlbum','newImportAlbum','imageFiles','folderFiles','collector','tempFiles','restoreFiles'])$(key).value='';
+ for(const key of ['bulk','zipMeter','importProgress','backupProgress'])show(key,false);
+ for(const key of ['sort','batchSize'])$(key).selectedIndex=0;
+ $('folderAlbums').checked=true;$('restoreSettings').checked=true;
+ text('selectedCount','0枚選択');fillSettings();refresh();renderHome();
+}
+async function finishErase(){
+ const op=eraseMode;
+ if(!op||eraseRunning||$('eraseInput').value!==op.word||!$('eraseDialog').open||!beginBusy())return;
+ eraseRunning=true;
+ for(const id of ['eraseConfirm','eraseInput','eraseCancel'])$(id).disabled=true;
+ show('eraseStatus',true);text('eraseStatus','処理中です…');
+ let committed=false,result;
+ try{
+  await clearVerified(op);committed=true;
+  const failed=[];
+  for(const k of op.keys)try{localStorage.removeItem(k);if(localStorage.getItem(k)!==null)failed.push(k)}catch(e){failed.push(k)}
+  cleanDisplay(op.full);
+  result=failed.length?'登録画像とアルバムは削除しましたが、一部の設定・履歴を消去できませんでした。再度確認してください。':
+   op.full?'登録データを削除し、設定を初期状態に戻しました。':'登録画像と分類・履歴を削除しました。鑑賞設定と保存上限は残しました。';
+ }catch(e){
+  result=(committed?'登録画像は削除済みです。ページを開き直してください。':'削除を中止しました。')+error(e);
+ }finally{
+  eraseRunning=false;endBusy();resetInput();
+  $('eraseInput').disabled=false;$('eraseCancel').disabled=false;
+  $('eraseDialog').close();$('erasePanel').open=false;
+  text('eraseResult',result);show('eraseResult',true);$('eraseResult').scrollIntoView({block:'center'});
+ }
+}
+function setupErase(){
+ on('eraseImages','click',()=>beginErase(false));on('reset','click',()=>beginErase(true));
+ on('eraseInput','input',e=>{$('eraseConfirm').disabled=eraseRunning||!eraseMode||e.isComposing||e.target.value!==eraseMode.word});
+ on('eraseInput','compositionend',e=>{$('eraseConfirm').disabled=eraseRunning||!eraseMode||e.target.value!==eraseMode.word});
+ on('eraseCancel','click',()=>$('eraseDialog').close());
+ on('eraseDialog','cancel',e=>{if(eraseRunning)e.preventDefault()});
+ on('eraseDialog','close',resetInput);on('eraseConfirm','click',finishErase);
+}
+loadSettings();setup();bindGallery();refresh();if(!window.indexedDB){toast('このブラウザはローカル保存非対応です。一時鑑賞のみ利用可能です。');return;}openDB().then(sync).then(()=>{dbReady=true;updateErase()}).catch(function(e){toast('ローカル保存を利用できません：'+error(e));text('offline','ローカルDB利用不可');});
+})();
+</script></body></html>
